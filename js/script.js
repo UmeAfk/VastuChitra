@@ -1671,11 +1671,13 @@ requestAnimationFrame(()=>{
     }
   }
   restoringView=false;
+  window.VASTU_BOOT?.finish();
 });
 
 // ---------------------------------------------------------------- 8. intro ripple
 (function intro(){
-  if (savedView.projectId || savedView.scrollTop || PERSONAL || reduceMotion || CFG.introAnimation === false || !allCards().length){ document.body.classList.remove('is-intro'); return; }
+  const refreshing=performance.getEntriesByType?.('navigation')?.[0]?.type==='reload';
+  if (refreshing || savedView.projectId || savedView.scrollTop || PERSONAL || reduceMotion || CFG.introAnimation === false || !allCards().length){ document.body.classList.remove('is-intro'); return; }
   const gr = grid.getBoundingClientRect();
   let maxDelay = 0;
   allCards().forEach(c => {

@@ -1,5 +1,6 @@
 // Client-only appearance preference. Studio and Heritage keep their own design.
-(() => {
+(async () => {
+  if(window.VASTU_CLOUD_READY)await window.VASTU_CLOUD_READY;
   const key = 'vastuchitra-client-theme-v1';
   const root = document.documentElement;
   const cfg = window.VASTU_SETTINGS?.normalize(window.VASTUCHITRA?.settings || {}) || {};

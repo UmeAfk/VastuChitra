@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="page-booting">
 <head>
 <meta charset="UTF-8">
+<style>html.page-booting{background:var(--boot-background,#0c1210)!important}html.page-booting body{visibility:hidden!important}html.page-booting body *{transition:none!important;animation:none!important}html.page-booting::after{content:"";position:fixed;left:calc(50% - 12px);top:calc(50% - 12px);width:24px;height:24px;border:2px solid #87998e33;border-top-color:#a8b5ad;border-radius:50%;animation:pageBootSpin .8s linear infinite;z-index:9999}@keyframes pageBootSpin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){html.page-booting::after{animation:none}}</style>
+<script src="js/page-boot.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Vastuchitra — Interactive Experience Launcher</title>
 <link rel="icon" type="image/png" href="/public/Logo/studio-logo.png">

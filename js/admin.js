@@ -294,6 +294,7 @@
     } catch (e){
       console.error('Failed to load config:', e);
       showToast('Could not load configuration: ' + e.message, 'error');
+      window.VASTU_BOOT?.finish();
     }
   }
 
@@ -1076,6 +1077,7 @@
       window.scrollTo(0,Number(saved.scrollY)||0);
       const pane=document.querySelector('.project-editor-card .form-pane');if(pane && project)pane.scrollTop=Number(saved.editorScroll)||0;
       restoringAdmin=false;
+      window.VASTU_BOOT?.finish();
     });
   }
   function buildExtraSettings(){
@@ -2680,6 +2682,7 @@
     }
 
     document.body.classList.add('admin-locked');
+    window.VASTU_BOOT?.finish();
     toggle.addEventListener('click', () => {
       const showing = input.type === 'text';
       input.type = showing ? 'password' : 'text';
