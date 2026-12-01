@@ -1,5 +1,107 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": ".",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/public/previews/32a42fb5d2f27c87.webp",
+      "destination": "/public/Heritage/previews/32a42fb5d2f27c87.webp",
+      "permanent": true
+    },
+    {
+      "source": "/public/previews/37263122686f8bab.webp",
+      "destination": "/public/Heritage/previews/37263122686f8bab.webp",
+      "permanent": true
+    },
+    {
+      "source": "/public/previews/3e640c9dd059fb58.webp",
+      "destination": "/public/Heritage/previews/3e640c9dd059fb58.webp",
+      "permanent": true
+    },
+    {
+      "source": "/public/previews/744d6a77c12bf053.webp",
+      "destination": "/public/Heritage/previews/744d6a77c12bf053.webp",
+      "permanent": true
+    },
+    {
+      "source": "/public/previews/786a49c402d96870.webp",
+      "destination": "/public/Heritage/previews/786a49c402d96870.webp",
+      "permanent": true
+    },
+    {
+      "source": "/public/previews/7bda03c863a3c86d.webp",
+      "destination": "/public/Heritage/previews/7bda03c863a3c86d.webp",
+      "permanent": true
+    },
+    {
+      "source": "/public/previews/a9c35fea069a1156.webp",
+      "destination": "/public/Heritage/previews/a9c35fea069a1156.webp",
+      "permanent": true
+    },
+    {
+      "source": "/public/previews/b2782bec2dcf1392.webp",
+      "destination": "/public/Heritage/previews/b2782bec2dcf1392.webp",
+      "permanent": true
+    },
+    {
+      "source": "/public/previews/ba762d3ec4fab648.webp",
+      "destination": "/public/Heritage/previews/ba762d3ec4fab648.webp",
+      "permanent": true
+    },
+    {
+      "source": "/public/shreesadhna/:path*",
+      "destination": "/public/Client/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/public/demo/:path*",
+      "destination": "/public/VastuChitra/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/public/temple/:path*",
+      "destination": "/public/Heritage/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/public/previews/:path*",
+      "destination": "/public/VastuChitra/previews/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/public/uploads/:path*",
+      "destination": "/public/Client/uploads/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/public/logo-ui.png",
+      "destination": "/public/Logo/studio-logo.png",
+      "permanent": true
+    },
+    {
+      "source": "/public/sadhna-header.webp",
+      "destination": "/public/Logo/client-logo.webp",
+      "permanent": true
+    },
+    {
+      "source": "/public/ipds-white.webp",
+      "destination": "/public/Logo/ipds-white.webp",
+      "permanent": true
+    },
+    {
+      "source": "/public/dlogo.png",
+      "destination": "/public/Logo/ipds-white.webp",
+      "permanent": true
+    },
+    {
+      "source": "/public/sadhna-logo.webp",
+      "destination": "/public/Logo/client-logo.webp",
+      "permanent": true
+    },
+    {
+      "source": "/public/sadhnalogo.png",
+      "destination": "/public/Logo/client-logo.webp",
+      "permanent": true
+    }
+  ]
 }
