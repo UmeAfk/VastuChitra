@@ -32,7 +32,7 @@
       grid.addEventListener('wheel', event => {
         if (this.editing || event.ctrlKey || !event.deltaY || (!options.enabled && options.smooth === false) || (options.enabled && !this.length)) return;
         // High-resolution trackpads already provide smooth, inertial pixel input.
-        if(event.deltaMode===0 && Math.abs(event.deltaY)<24){this.stopMotion();return;}
+        if(event.deltaMode===0){this.stopMotion();return;}
         event.preventDefault();
         const unit = event.deltaMode === 1 ? 20 : event.deltaMode === 2 ? grid.clientHeight : 1;
         const delta = event.deltaY * unit;

@@ -53,11 +53,11 @@ test('finite canvas eases wheel movement and stops at the natural end',()=>{
   const {canvas,grid,cycles,events,tick}=harness();
   grid.scrollHeight=1500;canvas.setEnabled(false);
   assert.equal(cycles.length,0);
-  events.wheel({deltaY:600,deltaMode:0,preventDefault(){}});
+  events.wheel({deltaY:30,deltaMode:1,preventDefault(){}});
   tick();assert.ok(grid.scrollTop>0 && grid.scrollTop<600);
   for(let i=0;i<100;i++)tick();
   assert.ok(Math.abs(grid.scrollTop-600)<.02);
-  events.wheel({deltaY:9999,deltaMode:0,preventDefault(){}});
+  events.wheel({deltaY:500,deltaMode:1,preventDefault(){}});
   for(let i=0;i<100;i++)tick();
   assert.equal(grid.scrollTop,1000);
   assert.equal(canvas.remaining,0);
@@ -79,7 +79,7 @@ test('high resolution trackpad input uses native scrolling',()=>{
 test('large wheel input wraps before browser scroll limits clamp it', () => {
   const {grid,events,canvas,tick} = harness();
   let prevented = false;
-  events.wheel({deltaY:2230,deltaMode:0,preventDefault(){prevented = true;}});
+  events.wheel({deltaY:111.5,deltaMode:1,preventDefault(){prevented = true;}});
   assert.equal(prevented,true);
   for(let i=0;i<100;i++)tick();
   assert.ok(Math.abs(grid.scrollTop - 30) < .02);
@@ -88,7 +88,7 @@ test('large wheel input wraps before browser scroll limits clamp it', () => {
 });
 test('wheel scrolling eases across frames instead of jumping to its destination', () => {
   const {grid,events,tick} = harness();
-  events.wheel({deltaY:100,deltaMode:0,preventDefault(){}});
+  events.wheel({deltaY:5,deltaMode:1,preventDefault(){}});
   assert.equal(grid.scrollTop,0);
   tick();
   const first = grid.scrollTop;
@@ -113,3 +113,5 @@ test('disabling infinite mode removes every repeated cycle', () => {
   canvas.rebuild();
   assert.equal(cycles.length,0);
 });
+
+test('fast pixel trackpad input never switches into custom inertia',()=>{const {events}=harness();for(const deltaY of [8,40,100,400]){let prevented=false;events.wheel({deltaY,deltaMode:0,preventDefault(){prevented=true;}});assert.equal(prevented,false);}});

@@ -1113,12 +1113,13 @@ class Slider {
   // `cross` is movement on the other one (used only to bail out to native scrolling).
   bindGesture(){
     const card = this.card;
-    const axis = this.axis;
+    let axis = this.axis;
     let id = null, sx = 0, sy = 0, mode = null, lastPos = 0, lastT = 0, v = 0;
 
     card.addEventListener('pointerdown', e => {
       if (editing || (e.pointerType === 'mouse' && e.button !== 0)) return;
       if (e.target.closest('.pager, .handle-drag, .handle-resize')) return;
+      axis=e.pointerType==='mouse'?this.axis:'x';this.gestureAxis=axis;
       id = e.pointerId; sx = e.clientX; sy = e.clientY;
       lastPos = axis === 'y' ? e.clientY : e.clientX;
       lastT = performance.now(); v = 0;
@@ -1172,7 +1173,7 @@ class Slider {
       }
     }
     if (!dr.tr) return;
-    const extent = this.axis === 'y' ? this.card.clientHeight : this.card.clientWidth;
+    const extent = (this.gestureAxis||this.axis) === 'y' ? this.card.clientHeight : this.card.clientWidth;
     dr.t = clamp(Math.abs(along) / extent, 0, 1);
     this.paint(dr.tr, dr.t);
   }

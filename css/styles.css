@@ -1241,3 +1241,8 @@ body:has(.overlay.show) .contact-fab{opacity:0;pointer-events:none;}
 
 .card.custom-card-text .content,.card.custom-card-text h3,.card.custom-card-text .tag,.card.custom-card-text .sub{color:var(--card-text)!important;}
 .card .slide .img{scale:var(--image-scale,1);}
+
+/* Vertical touch gestures always belong to the page, including lift-effect tiles. */
+body:not(.editing) .card.has-slides.axis-y{touch-action:pan-y pinch-zoom;}
+body:not(.editing) .card.has-slides{touch-action:pan-y pinch-zoom;}
+.grid{scroll-behavior:auto;touch-action:pan-y pinch-zoom;}

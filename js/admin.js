@@ -1298,6 +1298,7 @@
       s.classList.toggle('active', s.id === `sec-${secName}`);
       s.setAttribute('aria-hidden', String(s.id !== `sec-${secName}`));
     });
+    syncComposerNavigation();
     const pane = document.querySelector('.project-editor-card .form-pane');
     if (pane) pane.scrollTop = 0;
   }
@@ -1428,12 +1429,12 @@
         specs: [],
         action: { type: 'detail' }
       };
-      if ($('modalTag')) $('modalTag').textContent = 'NEW CARD CONFIGURATION';
-      if ($('modalHeading')) $('modalHeading').textContent = 'Add New Project Card';
+      if ($('modalTag')) $('modalTag').textContent = 'NEW CARD';
+      if ($('modalHeading')) $('modalHeading').textContent = 'Create a card';
     } else {
       state.currentEdit = JSON.parse(JSON.stringify(project));
-      if ($('modalTag')) $('modalTag').textContent = 'EDITING CARD';
-      if ($('modalHeading')) $('modalHeading').textContent = `Edit Card: ${project.title}`;
+      if ($('modalTag')) $('modalTag').textContent = project.title;
+      if ($('modalHeading')) $('modalHeading').textContent = 'Edit card';
     }
 
     previewSlideIndex=0;
@@ -1686,6 +1687,7 @@
     if (exeBox) exeBox.style.display = (actionType === 'exe' || actionType === 'detail-launch') ? 'block' : 'none';
     if (urlBox) urlBox.style.display = (actionType === 'url-iframe' || actionType === 'url-main') ? 'block' : 'none';
     if (urlArgs) urlArgs.style.display = (actionType === 'url-main') ? 'block' : 'none';
+    if($('composerAction')){$('composerAction').value=actionType;$('composerAction')._syncCustomSelect?.();}
   }
 
   // ---------------------------------------------------------------- Live Card Preview
@@ -1908,6 +1910,8 @@
       if($('fTileSolid').checked)$('fTileColor').value=activeTile.color||'#007e83';
       $('fTileShowTitle').checked=type!=='colour';$('fTileShowCategory').checked=false;$('fTileShowDescription').checked=type==='text';
       if(type==='colour'||type==='text')activeTile.logoSrc='';
+      if(state.isNew){const radio=document.querySelector('#actionTypeGrid input[value="'+(['image','video'].includes(type)?'detail':'none')+'"]');radio.checked=true;radio.dispatchEvent(new Event('change',{bubbles:true}));}
+
       updateTileEditorPanels();updateLivePreview();
     }));
     $('quickBg').addEventListener('input',()=>{$('fTileColor').value=$('quickBg').value;$('fTileSolid').checked=true;activeTile.color=$('quickBg').value;updateLivePreview();});
@@ -1917,7 +1921,41 @@
     const cropChange=()=>{activeTile.imageZoom=Number($('quickZoom').value);const slide=activeSlideList[previewSlideIndex||0];if(slide)slide.pos=$('quickX').value+'% '+$('quickY').value+'%';$('quickZoomValue').textContent=activeTile.imageZoom+'%';updateLivePreview();};
     ['quickZoom','quickX','quickY'].forEach(id=>$(id).addEventListener('input',cropChange));
     $('quickResetCrop').addEventListener('click',()=>{$('quickZoom').value=100;$('quickX').value=50;$('quickY').value=50;cropChange();});
+    setupComposerLayout();
   }
+
+  function composerSections(){return [...document.querySelectorAll('.editor-pill')].filter(pill=>!pill.hidden).map(pill=>pill.dataset.sec);}
+  function syncComposerNavigation(){
+    if(!$('composerNext'))return;const sections=composerSections(),index=Math.max(0,sections.indexOf(state.activeEditorSection||'general'));
+    $('composerPrev').hidden=index===0;$('composerNext').hidden=index===sections.length-1;
+    $('composerNext').textContent='Continue to '+({media:'media',action:'click behaviour',specs:'details'}[sections[index+1]]||'next');
+    document.querySelectorAll('.editor-pill').forEach(pill=>{pill.dataset.step=sections.indexOf(pill.dataset.sec)+1;pill.setAttribute('aria-current',pill.dataset.sec===(state.activeEditorSection||'general')?'step':'false');});
+  }
+  function setupComposerLayout(){
+    const modal=$('editorModal');modal.classList.add('composer-modal');
+    const pane=modal.querySelector('.form-pane'),nav=modal.querySelector('.editor-nav-pills');pane.prepend(nav);nav.setAttribute('aria-label','Card editor sections');
+    const names={general:'Card',media:'Media',action:'Behaviour',specs:'Details'};
+    nav.querySelectorAll('.editor-pill').forEach((pill,index)=>{pill.setAttribute('aria-label',names[pill.dataset.sec]);pill.querySelector('span').textContent=names[pill.dataset.sec];pill.dataset.step=index+1;});
+    const quick=modal.querySelector('.editor-quick');quick.querySelector('h3').textContent='Choose your card';
+    const descriptions={image:'Photo or gallery',colour:'A quiet colour tile',text:'Words on colour',logo:'Your brand artwork',video:'A motion preview',gradient:'Blended colour'};
+    quick.querySelectorAll('[data-card-type]').forEach(button=>{const name=button.textContent;button.innerHTML='<span class="type-visual type-'+button.dataset.cardType+'" aria-hidden="true"></span><span><strong>'+name+'</strong><small>'+descriptions[button.dataset.cardType]+'</small></span>';});
+    const info=$('fTitle').closest('.clean-card');info.classList.add('composer-content');
+    const mediaWell=quick.querySelector('.quick-art');info.prepend(mediaWell);mediaWell.classList.add('composer-art-picker');
+    const appearance=modal.querySelector('#sec-general>.clean-card .size-panel').closest('.clean-card');appearance.classList.add('composer-appearance');
+    const heading=document.createElement('h3');heading.textContent='Appearance';appearance.prepend(heading);heading.after(quick.querySelector('.quick-colours'));appearance.appendChild(quick.querySelector('.quick-gradient'));
+    const visibility=document.createElement('div');visibility.className='composer-visibility';
+    for(const id of ['fTileShowTitle','fTileShowDescription'])visibility.appendChild($(id).closest('label'));
+    info.appendChild(visibility);
+    const crop=$('quickCrop');modal.querySelector('.preview-sticky').appendChild(crop);crop.querySelector('h3').textContent='Frame your image';
+    modal.querySelector('.preview-tag').textContent='Card preview';
+    const action=$('actionTypeGrid'),label=document.createElement('label');label.className='composer-action-choice';label.innerHTML='<span>When someone opens this card</span><select id="composerAction" class="form-select"><option value="none">Do nothing — decorative card</option><option value="detail">Show project details</option><option value="url-iframe">Open a web experience</option><option value="url-main">Open on the main display</option><option value="exe">Launch a PC application</option><option value="detail-launch">Show details, then launch</option></select>';
+    action.before(label);action.hidden=true;
+    $('composerAction').addEventListener('change',()=>{const radio=action.querySelector('input[value="'+$('composerAction').value+'"]');radio.checked=true;radio.dispatchEvent(new Event('change',{bubbles:true}));});
+    const foot=modal.querySelector('.modal-footer'),steps=document.createElement('div');steps.className='composer-step-actions';steps.innerHTML='<button type="button" id="composerPrev" class="btn secondary">Back</button><button type="button" id="composerNext" class="btn secondary">Continue</button>';foot.prepend(steps);
+    for(const [id,delta]of [['composerPrev',-1],['composerNext',1]])$(id).addEventListener('click',()=>{const sections=composerSections(),index=sections.indexOf(state.activeEditorSection||'general');switchEditorSection(sections[Math.min(sections.length-1,Math.max(0,index+delta))]);});
+    syncComposerNavigation();
+  }
+
   function syncCropControls(){
     const slide=activeSlideList[previewSlideIndex||0],pos=(slide?.pos||'50% 50%').split(/\s+/);
     $('quickX').value=Number.isFinite(parseFloat(pos[0]))?parseFloat(pos[0]):50;$('quickY').value=Number.isFinite(parseFloat(pos[1]))?parseFloat(pos[1]):50;
@@ -1933,6 +1971,8 @@
     $('quickBg').closest('label').hidden=style==='image'||style==='video';
     $('quickText').closest('label').hidden=type==='colour';
     $('quickPick').parentElement.hidden=!['image','video','logo'].includes(style);
+    const mediaTab=document.querySelector('.editor-pill[data-sec=media]');mediaTab.hidden=!['image','video'].includes(style);
+    syncComposerNavigation();
     $('quickPick').textContent=style==='logo'?'Choose logo':style==='video'?'Choose video':'Choose image';
     $('quickArtName').textContent=style==='logo'?(activeTile.logoSrc?mediaDisplayName(activeTile.logoSrc):'No logo selected'):activeSlideList.length+' media items';
     $('quickCrop').hidden=style!=='image'||!activeSlideList.length;
@@ -2020,9 +2060,14 @@
     const id = ($('fId').value || '').trim().replace(/[^a-zA-Z0-9.\-_]/g, '-').toLowerCase();
     const title = ($('fTitle').value || '').trim();
     if (!id || !title){
-      showToast('Card ID and Title are required!', 'error');
+      switchEditorSection('general');
+      showToast(!title?'Add a title for this card.':'Add a card ID under Advanced options.', 'error');
       return;
     }
+    const artwork=$('fTileStyle').value;
+    if(artwork==='image'&&!activeSlideList.length&&!state.currentEdit?.poster){switchEditorSection('general');showToast('Choose an image, or select a colour or text card.','error');return;}
+    if(artwork==='video'&&!activeSlideList.some(slide=>isVideoPath(slide.src))){switchEditorSection('general');showToast('Choose a video for this card.','error');return;}
+    if(artwork==='logo'&&!activeTile.logoSrc&&!activeTile.logoIcon){switchEditorSection('general');showToast('Choose logo artwork for this card.','error');return;}
     const otherProjects = [state.commercialProjects,state.heritageProjects,state.personalProjects].filter(collection => collection !== state.projects).flat();
     if (otherProjects.some(project => project.id === id) ||
         (state.isNew || id !== state.currentEdit.id) && state.projects.some(project => project.id === id)){
