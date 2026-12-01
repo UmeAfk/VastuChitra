@@ -412,6 +412,7 @@
       const first=(p.slides||[]).find(slide=>!isVideoPath(typeof slide==='string'?slide:slide.src));
       if(first?.pos&&!p.poster)art.style.backgroundPosition=first.pos;
     }
+    if(/^#[0-9a-f]{6}$/i.test(tile.textColor||''))art.querySelector('.project-title-overlay').style.color=tile.textColor;
     if(tile.showTitle===false)art.querySelector('.project-title-overlay').hidden=true;
   }
 
@@ -1373,19 +1374,19 @@
     if (state.isNew){
       state.currentEdit = {
         id: `project-${Date.now().toString(36)}`,
-        title: 'New Experience',
-        cat: 'Archviz Interactive · UE5',
-        sub: 'Real-time interactive experience',
+        title: 'New card',
+        cat: '',
+        sub: '',
         icon: 'cube',
         accent: 'cyan',
         size: [2, 1],
-        slides: state.assets.length > 0 ? [{ src: state.assets[0].path, pos: '50% 50%' }] : [],
+        slides: [],
         fx: 'push',
         interval: 5000,
         dir: 1,
-        desc: 'Explore this interactive architectural showcase in real time.',
-        specs: [['Engine', 'Unreal Engine 5'], ['Target', 'Main Display']],
-        action: { type: 'exe' }
+        desc: '',
+        specs: [],
+        action: { type: 'detail' }
       };
       if ($('modalTag')) $('modalTag').textContent = 'NEW CARD CONFIGURATION';
       if ($('modalHeading')) $('modalHeading').textContent = 'Add New Project Card';
@@ -1395,6 +1396,8 @@
       if ($('modalHeading')) $('modalHeading').textContent = `Edit Card: ${project.title}`;
     }
 
+    previewSlideIndex=0;
+    document.querySelector('.editor-advanced').open=false;
     const p = state.currentEdit;
     if ($('fId')) $('fId').value = p.id || '';
     if ($('fTitle')) $('fTitle').value = p.title || '';
@@ -1460,7 +1463,8 @@
     const appDef = state.apps[appKey] || {};
 
     let selectedAction = 'exe';
-    if (act.type === 'exe') selectedAction = 'exe';
+    if (act.type === 'none') selectedAction = 'none';
+    else if (act.type === 'exe') selectedAction = 'exe';
     else if (act.type === 'url' && act.open === 'main') selectedAction = 'url-main';
     else if (act.type === 'url') selectedAction = 'url-iframe';
     else if (act.type === 'detail' && act.app) selectedAction = 'detail-launch';
@@ -1502,6 +1506,7 @@
     renderSpecsList();
 
     updateActionPanels(selectedAction);
+    syncSimpleEditor();
     updateLivePreview();
 
     $('editorModal').classList.add('open');$('editorModal').setAttribute('aria-hidden','false');
@@ -1594,6 +1599,7 @@
 
       list.appendChild(row);
     });
+    syncSimpleEditor();
   }
 
   function renderSpecsList(){
@@ -1652,7 +1658,7 @@
     image.draggable = false;
     const overflow = () => Math.max(0, image.naturalHeight * Math.max(
       image.clientWidth / image.naturalWidth, image.clientHeight / image.naturalHeight
-    ) - image.clientHeight);
+    ) * Math.max(1,(Number(activeTile.imageZoom)||100)/100) - image.clientHeight);
     function position(){
       const [x = '50%', y = '50%'] = getComputedStyle(image).objectPosition.split(/\s+/);
       return { x, y: y === 'top' ? 0 : y === 'bottom' ? 100 : y.endsWith('%') ? parseFloat(y) : 50 };
@@ -1660,6 +1666,8 @@
     function setPosition(x, y){
       slide.pos = `${x} ${Math.round(Math.max(0, Math.min(100, y)) * 10) / 10}%`;
       image.style.objectPosition = slide.pos;
+      image.style.transformOrigin=slide.pos;
+      if($('quickY'))$('quickY').value=y;
       const input = $('slidesList')?.querySelectorAll('.slide-item-pos')[activeSlideList.indexOf(slide)];
       if (input) input.value = slide.pos;
     }
@@ -1695,6 +1703,9 @@
   }
 
   function showPreviewMedia(thumb, slide){
+    const current=thumb.querySelector('img.preview-media-image');
+    if(current && current.dataset.source===slide?.src){current.style.objectPosition=slide.pos||'50% 50%';current.style.transformOrigin=slide.pos||'50% 50%';current.style.scale=String(Math.max(100,Math.min(200,Number(activeTile.imageZoom)||100))/100);return;}
+
     const token = (Number(thumb.dataset.previewToken) || 0) + 1;
     thumb.dataset.previewToken = String(token);
     thumb.querySelectorAll('video, img, .preview-media-fallback, .admin-preview-symbol').forEach(node => node.remove());
@@ -1712,8 +1723,11 @@
       }
       const image = new Image();
       image.className = 'preview-media-image';
+      image.dataset.source=slide?.src||'';
+      image.style.transformOrigin=slide?.pos||'50% 50%';
       image.alt = '';
       image.style.objectPosition = slide?.pos || '50% 50%';
+      image.style.scale=String(Math.max(100,Math.min(200,Number(activeTile.imageZoom)||100))/100);
       enablePosterDrag(image, slide);
       let candidateIndex = 0;
       const tryNext = () => {
@@ -1737,8 +1751,8 @@
 
   function updateLivePreview(){
     const title = ($('fTitle') && $('fTitle').value) ? $('fTitle').value : 'Project Title';
-    const cat = ($('fCat') && $('fCat').value) ? $('fCat').value : 'Category';
-    const sub = ($('fSub') && $('fSub').value) ? $('fSub').value : 'Subtitle description';
+    const cat = $('fCat')?.value || '';
+    const sub = $('fSub')?.value || '';
     const cols = parseInt($('fSizeCols').value, 10) || 2;
     const rows = parseInt($('fSizeRows').value, 10) || 1;
 
@@ -1752,9 +1766,12 @@
     if (card){
       card.style.setProperty('--glow', accentHex);
       card.dataset.accent = activeAccent;
+      card.style.setProperty('--card-text',activeTile.textColor||'inherit');
+      card.classList.toggle('custom-card-text',!!activeTile.textColor);
+      card.style.setProperty('--image-scale',String(Math.max(100,Math.min(200,Number(activeTile.imageZoom)||100))/100));
       card.dataset.gradient = $('fTileGradient')?.value || activeTile.gradient || 'ember';
       card.classList.toggle('tile-gradient', $('fTileStyle')?.value === 'gradient');
-      const solid = $('fTileSolid').checked && $('fTileStyle').value === 'gradient';
+      const solid = $('fTileSolid').checked;
       card.classList.toggle('tile-solid',solid);
       card.style.setProperty('--tile-color',$('fTileColor').value);
       card.dataset.clientKind = state.currentEdit?.clientKind || '';
@@ -1822,23 +1839,69 @@
         if (previewCarouselTimer) clearInterval(previewCarouselTimer);
       } else {
         if (previewCarouselTimer) clearInterval(previewCarouselTimer);
-        previewSlideIndex = 0;
-        showPreviewMedia(thumb, activeSlideList[0]);
-
-        const interval = Math.max(1500, parseInt($('fInterval').value, 10) || 3000);
-        previewCarouselTimer = setInterval(() => {
-          if (activeSlideList.length < 2 || posterDrag || Date.now() < posterPauseUntil) return;
-          previewSlideIndex = (previewSlideIndex + 1) % activeSlideList.length;
-          const cur = activeSlideList[previewSlideIndex];
-          showPreviewMedia(thumb, cur);
-        }, interval);
+        previewSlideIndex=Math.min(previewSlideIndex||0,activeSlideList.length-1);
+        showPreviewMedia(thumb,activeSlideList[previewSlideIndex]);
       }
     }
+  }
+
+
+  function setupSimpleEditor(){
+    const noAction=document.createElement('label');noAction.className='action-card';noAction.innerHTML='<input type="radio" name="actionType" value="none"><span>No action</span><small>Decorative card only</small>';$('actionTypeGrid').prepend(noAction);
+    const general=$('sec-general');
+    const quick=document.createElement('div');quick.className='editor-quick clean-card';quick.innerHTML='<h3>What would you like to make?</h3><div class="quick-types" role="group" aria-label="Card type">'+[['image','Image'],['colour','Colour block'],['text','Text block'],['logo','Logo'],['video','Video'],['gradient','Gradient']].map(([type,label])=>'<button type="button" data-card-type="'+type+'">'+label+'</button>').join('')+'</div><div class="quick-colours"><label>Background<input id="quickBg" type="color" value="#007e83"></label><label>Text colour<input id="quickText" type="color" value="#ffffff"></label></div><div class="quick-art"><button type="button" id="quickPick" class="btn secondary">Choose image</button><span id="quickArtName"></span></div>';
+    general.prepend(quick);
+    const info=$('fTitle').closest('.clean-card');info.querySelector('.card-sec-head').textContent='Text';
+    const advanced=document.createElement('details');advanced.className='editor-advanced';advanced.innerHTML='<summary>Advanced appearance & technical options</summary>';general.appendChild(advanced);
+    const appearance=$('iconSelector').closest('.clean-card');
+    const size=$('fSizeCols').closest('.appearance-panel');const sizeCard=document.createElement('div');sizeCard.className='clean-card';sizeCard.appendChild(size);general.insertBefore(sizeCard,advanced);
+    advanced.appendChild(appearance);advanced.appendChild($('fId').closest('.form-group'));advanced.appendChild($('fCat').closest('.form-group'));
+    const crop=document.createElement('div');crop.className='quick-crop clean-card';crop.id='quickCrop';crop.innerHTML='<h3>Image framing</h3><p>Choose a slide, then drag its preview or use the sliders.</p><label>Preview slide<select id="quickSlide" class="form-select"></select></label><label>Zoom <output id="quickZoomValue">100%</output><input id="quickZoom" type="range" min="100" max="200" step="1" value="100"></label><label>Horizontal position<input id="quickX" type="range" min="0" max="100" value="50"></label><label>Vertical position<input id="quickY" type="range" min="0" max="100" value="50"></label><button type="button" id="quickResetCrop" class="btn secondary sm">Reset framing</button>';
+    general.insertBefore(crop,sizeCard);
+    for(const pill of document.querySelectorAll('.editor-pill')){const label=document.createElement('span');label.textContent={general:'Design',media:'Media',action:'On click',specs:'Details'}[pill.dataset.sec];pill.appendChild(label);}
+    quick.querySelectorAll('[data-card-type]').forEach(button=>button.addEventListener('click',()=>{
+      const type=button.dataset.cardType;activeTile.editorType=type;activeTile.textColor=activeTile.textColor||'#ffffff';const style=['colour','text'].includes(type)?'gradient':type;
+      $('fTileStyle').value=style;$('fTileStyle')._syncCustomSelect?.();
+      $('fTileSolid').checked=type!=='image'&&type!=='video'&&type!=='gradient';
+      if($('fTileSolid').checked)$('fTileColor').value=activeTile.color||'#007e83';
+      $('fTileShowTitle').checked=type!=='colour';$('fTileShowCategory').checked=false;$('fTileShowDescription').checked=type==='text';
+      if(type==='colour'||type==='text')activeTile.logoSrc='';
+      updateTileEditorPanels();updateLivePreview();
+    }));
+    $('quickBg').addEventListener('input',()=>{$('fTileColor').value=$('quickBg').value;$('fTileSolid').checked=true;activeTile.color=$('quickBg').value;updateLivePreview();});
+    $('quickText').addEventListener('input',()=>{activeTile.textColor=$('quickText').value;updateLivePreview();});
+    $('quickPick').addEventListener('click',()=>openAssetPicker(src=>{if($('fTileStyle').value==='logo'){activeTile.logoSrc=src;activeTile.logoIcon=null;activeTile.iconArtwork=true;$('tileLogoName').textContent=mediaDisplayName(src);}else{if(activeSlideList.length)activeSlideList[previewSlideIndex||0]={...activeSlideList[previewSlideIndex||0],src};else activeSlideList.push({src,pos:'50% 50%'});activeMediaMode=activeSlideList.length>1?'multi':'single';renderSlideList();}syncSimpleEditor();updateLivePreview();},$('fTileStyle').value==='video'?'video':'image'));
+    $('quickSlide').addEventListener('change',()=>{previewSlideIndex=Number($('quickSlide').value);syncCropControls();updateLivePreview();});
+    const cropChange=()=>{activeTile.imageZoom=Number($('quickZoom').value);const slide=activeSlideList[previewSlideIndex||0];if(slide)slide.pos=$('quickX').value+'% '+$('quickY').value+'%';$('quickZoomValue').textContent=activeTile.imageZoom+'%';updateLivePreview();};
+    ['quickZoom','quickX','quickY'].forEach(id=>$(id).addEventListener('input',cropChange));
+    $('quickResetCrop').addEventListener('click',()=>{$('quickZoom').value=100;$('quickX').value=50;$('quickY').value=50;cropChange();});
+  }
+  function syncCropControls(){
+    const slide=activeSlideList[previewSlideIndex||0],pos=(slide?.pos||'50% 50%').split(/\s+/);
+    $('quickX').value=Number.isFinite(parseFloat(pos[0]))?parseFloat(pos[0]):50;$('quickY').value=Number.isFinite(parseFloat(pos[1]))?parseFloat(pos[1]):50;
+    $('quickZoom').value=activeTile.imageZoom||100;$('quickZoomValue').textContent=$('quickZoom').value+'%';
+  }
+  function syncSimpleEditor(){
+    if(!$('quickBg'))return;const style=$('fTileStyle').value;
+    const type=style==='gradient'?($('fTileSolid').checked?($('fTileShowTitle').checked?'text':'colour'):'gradient'):style;
+    activeTile.editorType=type;
+    document.querySelectorAll('[data-card-type]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.cardType===type)));
+    $('quickBg').value=$('fTileColor').value;$('quickText').value=activeTile.textColor||'#ffffff';
+    $('quickBg').closest('label').hidden=style==='image'||style==='video';
+    $('quickText').closest('label').hidden=type==='colour';
+    $('quickPick').parentElement.hidden=!['image','video','logo'].includes(style);
+    $('quickPick').textContent=style==='logo'?'Choose logo':style==='video'?'Choose video':'Choose image';
+    $('quickArtName').textContent=style==='logo'?(activeTile.logoSrc?mediaDisplayName(activeTile.logoSrc):'No logo selected'):activeSlideList.length+' media items';
+    $('quickCrop').hidden=style!=='image'||!activeSlideList.length;
+    $('quickSlide').replaceChildren(...activeSlideList.map((slide,index)=>{const option=document.createElement('option');option.value=index;option.textContent=(index+1)+'. '+mediaDisplayName(slide.src);return option;}));
+    previewSlideIndex=Math.min(previewSlideIndex||0,Math.max(0,activeSlideList.length-1));$('quickSlide').value=previewSlideIndex;$('quickSlide')._syncCustomSelect?.();syncCropControls();
+    $('fTitle').closest('.clean-card').hidden=type==='colour';
   }
 
   function updateTileEditorPanels(){
     const style = $('fTileStyle')?.value || 'image';
     document.querySelectorAll('.tile-style-panel').forEach(panel => { panel.hidden = panel.dataset.style !== style; });
+    syncSimpleEditor();
   }
 
   // ---------------------------------------------------------------- Asset Picker Modal
@@ -1977,7 +2040,9 @@
     else delete projectData.specs;
 
     // Configure Action & apps.json
-    if (selectedAction === 'exe'){
+    if (selectedAction === 'none'){
+      projectData.action={type:'none'};
+    } else if (selectedAction === 'exe'){
       projectData.action = { type: 'exe' };
       const appConfig = collectProgramConfig(id);
       if (appConfig.exe) state.apps[id] = appConfig;
@@ -1999,6 +2064,7 @@
       if (appConfig.exe) state.apps[id] = appConfig;
     }
 
+    if (activeTile.editorType==='colour')projectData.action={type:'none'};
     if (projectData.clientKind === 'colour' && !projectData.tile.showTitle && !projectData.tile.showCategory && !projectData.tile.showDescription) projectData.action = {type:'none'};
     if (state.isNew){
       state.projects.push(projectData);
@@ -2030,6 +2096,7 @@
     $('cfgBrandLogoScale').value = width;
   }
   function setupEvents(){
+    setupSimpleEditor();
     let scrollSave=0;
     const savePosition=()=>rememberAdmin({scrollY:window.scrollY,mediaFolder:state.currentMediaFolder,editorScroll:document.querySelector('.project-editor-card .form-pane')?.scrollTop || 0});
     document.addEventListener('scroll',()=>{clearTimeout(scrollSave);scrollSave=setTimeout(savePosition,150);},{capture:true,passive:true});

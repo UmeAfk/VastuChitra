@@ -200,6 +200,8 @@ function buildCard(p){
   const card = document.createElement('div');
   card.className = `card tile-${tileStyle}${tile.frame === false ? ' no-frame' : ''}${tile.showTitle === false ? ' no-title' : ''}${tile.showCategory === false ? ' no-category' : ''}${tile.showDescription === false ? ' no-description' : ''}`;
   card.dataset.id = p.id;
+  if(/^#[0-9a-f]{6}$/i.test(tile.textColor||'')){card.classList.add('custom-card-text');card.style.setProperty('--card-text',tile.textColor);}
+  card.style.setProperty('--image-scale',String(clamp(Number(tile.imageZoom)||100,100,200)/100));
   if(CLIENT && tile.logoSrc && !tile.iconArtwork)card.classList.add('client-image-logo');
   if(CLIENT && tile.iconArtwork)card.classList.add('client-icon-artwork');
   if (CLIENT) card.dataset.clientKind = p.clientKind || 'custom';
@@ -296,7 +298,7 @@ function buildCard(p){
     const slide = document.createElement('div'); slide.className = 'slide';
     const img = document.createElement('div');   img.className = 'img';
     if (!reduceMotion) img.style.opacity = '0';
-    if (s.pos) img.style.backgroundPosition = s.pos;
+    if (s.pos){img.style.backgroundPosition = s.pos;img.style.transformOrigin=s.pos;}
     slide.appendChild(img); thumb.appendChild(slide);
 
     // preload + decode so a swipe never lands on a half-loaded image;

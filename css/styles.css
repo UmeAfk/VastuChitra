@@ -1238,3 +1238,6 @@ body:has(.overlay.show) .contact-fab{opacity:0;pointer-events:none;}
 .contact-chat-note{font-size:11px;color:var(--muted);line-height:1.5;margin:14px 0 0;}
 
 :root[data-client-theme-motion="off"] .client-mode,:root[data-client-theme-motion="off"] .client-mode *{transition:none!important;}
+
+.card.custom-card-text .content,.card.custom-card-text h3,.card.custom-card-text .tag,.card.custom-card-text .sub{color:var(--card-text)!important;}
+.card .slide .img{scale:var(--image-scale,1);}
