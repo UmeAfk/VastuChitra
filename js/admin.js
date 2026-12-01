@@ -463,11 +463,6 @@
       item.innerHTML = `
         <div class="project-art">
           <div class="project-art-scrim"></div>
-          <button type="button" class="project-select-toggle" aria-label="Select ${esc(p.title)}" aria-pressed="${state.selectedProjects.has(p.id)}"><span class="material-symbols-outlined">check</span></button>
-          <div class="project-card-actions">
-            <button type="button" class="project-action-btn btn-edit" aria-label="Edit ${esc(p.title)}"><span class="material-symbols-outlined">edit_square</span></button>
-            <button type="button" class="project-action-btn danger btn-del" aria-label="Delete ${esc(p.title)}"><span class="material-symbols-outlined">delete</span></button>
-          </div>
           <div class="project-title-overlay">${esc(p.title)}</div>
         </div>
       `;
@@ -475,8 +470,6 @@
       renderProjectArtwork(item.querySelector('.project-art'),p);
 
       // Event listeners
-      item.querySelector('.btn-edit').addEventListener('click', event => {event.stopPropagation();openEditor(p);});
-      item.querySelector('.btn-del').addEventListener('click', event => {event.stopPropagation();deleteProject(p);});
       function select(event){
         const index=filtered.findIndex(project=>project.id===state.projectSelectionAnchor);
         if(event.shiftKey && index>=0){if(!event.ctrlKey&&!event.metaKey)state.selectedProjects.clear();filtered.slice(Math.min(index,idx),Math.max(index,idx)+1).forEach(project=>state.selectedProjects.add(project.id));}
@@ -485,6 +478,12 @@
         updateProjectSelection();
       }
       item.addEventListener('click',select);
+      item.addEventListener('dblclick',()=>openEditor(p));
+      item.addEventListener('contextmenu',event=>{event.preventDefault();openProjectMenu(p,item,event.clientX,event.clientY);});
+      item.addEventListener('keydown',event=>{if(event.key==='ContextMenu'||event.shiftKey&&event.key==='F10'){event.preventDefault();const rect=item.getBoundingClientRect();openProjectMenu(p,item,rect.left+20,rect.top+20);}});
+      let holdTimer;item.addEventListener('pointerdown',event=>{if(event.pointerType==='touch'){holdTimer=setTimeout(()=>openProjectMenu(p,item,event.clientX,event.clientY),550);}});
+      ['pointerup','pointercancel','pointermove'].forEach(type=>item.addEventListener(type,()=>clearTimeout(holdTimer)));
+
       item.addEventListener('keydown',event=>{if(event.target!==item)return;if(event.key===' '){event.preventDefault();select(event);}if(event.key==='Enter'){event.preventDefault();openEditor(p);}});
 
       list.appendChild(item);
@@ -492,10 +491,34 @@
     updateProjectSelection();
   }
 
+
+  let projectMenu=null,projectMenuReturn=null;
+  function closeProjectMenu(restore=false){projectMenu?.remove();projectMenu=null;if(restore)projectMenuReturn?.focus();}
+  async function duplicateProjects(projects){
+    const before=[...state.projects];
+    const copies=projects.map(project=>{const copy=JSON.parse(JSON.stringify(project));copy.id=project.id+'-copy-'+crypto.randomUUID().slice(0,8);copy.title=project.title+' copy';delete copy.canvasPosition;if(copy.action?.type==='exe')copy.action.app=project.action.app||project.id;return copy;});
+    state.projects.push(...copies);
+    if(await autoSave(true))state.selectedProjects=new Set(copies.map(copy=>copy.id));else state.projects=before;
+    renderProjectsList();updateMetrics();updateBadges();
+  }
+  function openProjectMenu(project,item,x,y){
+    closeProjectMenu();projectMenuReturn=item;const menu=document.createElement('div');projectMenu=menu;menu.className='project-context-menu';menu.setAttribute('role','menu');menu.setAttribute('aria-label','Card actions');
+    const selected=state.selectedProjects.has(project.id),group=selected?state.projects.filter(p=>state.selectedProjects.has(p.id)):[project];
+    const entries=[['Edit card',()=>openEditor(project)],
+      [selected?'Deselect card':'Select card',()=>{if(selected)state.selectedProjects.delete(project.id);else state.selectedProjects.add(project.id);state.projectSelectionAnchor=project.id;updateProjectSelection();}],
+      ['Duplicate'+(group.length>1?' '+group.length+' cards':' card'),()=>duplicateProjects(group)],
+      ['Delete'+(group.length>1?' '+group.length+' cards':' card'),()=>group.length>1?deleteSelectedProjects():deleteProject(project),'danger'],
+      ['Select all visible',()=>{document.querySelectorAll('#projectsList .big-card-item').forEach(card=>state.selectedProjects.add(card.dataset.id));updateProjectSelection();}],
+      ['Deselect all',()=>{state.selectedProjects.clear();updateProjectSelection();}]];
+    for(const [label,action,className]of entries){const button=document.createElement('button');button.type='button';button.setAttribute('role','menuitem');button.textContent=label;if(className)button.className=className;button.addEventListener('click',()=>{closeProjectMenu();action();});menu.appendChild(button);}
+    document.body.appendChild(menu);const rect=menu.getBoundingClientRect();menu.style.left=Math.max(8,Math.min(x,innerWidth-rect.width-8))+'px';menu.style.top=Math.max(8,Math.min(y,innerHeight-rect.height-8))+'px';menu.querySelector('button').focus();
+    menu.addEventListener('keydown',event=>{const buttons=[...menu.querySelectorAll('button')],index=buttons.indexOf(document.activeElement);if(['ArrowDown','ArrowUp','Home','End'].includes(event.key)){event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(event.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length;buttons[next].focus();}if(event.key==='Escape'){event.preventDefault();closeProjectMenu(true);}if(event.key==='Tab')closeProjectMenu();});
+  }
+
   function updateProjectSelection(){
     const ids=new Set(state.projects.map(project=>project.id));state.selectedProjects=new Set([...state.selectedProjects].filter(id=>ids.has(id)));
     document.querySelectorAll('#projectsList .big-card-item').forEach(item=>{const selected=state.selectedProjects.has(item.dataset.id);item.classList.toggle('project-selected',selected);item.setAttribute('aria-selected',String(selected));item.querySelector('.project-select-toggle')?.setAttribute('aria-pressed',String(selected));});
-    $('projectSelectionCount').textContent=state.selectedProjects.size+' selected';$('btnDeleteProjects').disabled=!state.selectedProjects.size;$('btnClearProjectSelection').disabled=!state.selectedProjects.size;
+    $('projectSelectionCount').textContent=state.selectedProjects.size+' selected';
   }
   async function deleteSelectedProjects(){
     const count=state.selectedProjects.size;if(!count)return;
@@ -2097,6 +2120,9 @@
   }
   function setupEvents(){
     setupSimpleEditor();
+    document.addEventListener('pointerdown',event=>{if(projectMenu&&!projectMenu.contains(event.target))closeProjectMenu();});
+    window.addEventListener('resize',()=>closeProjectMenu());
+    document.addEventListener('scroll',()=>closeProjectMenu(),{capture:true,passive:true});
     let scrollSave=0;
     const savePosition=()=>rememberAdmin({scrollY:window.scrollY,mediaFolder:state.currentMediaFolder,editorScroll:document.querySelector('.project-editor-card .form-pane')?.scrollTop || 0});
     document.addEventListener('scroll',()=>{clearTimeout(scrollSave);scrollSave=setTimeout(savePosition,150);},{capture:true,passive:true});
@@ -2157,8 +2183,8 @@
       pill.addEventListener('click', () => switchEditorSection(pill.dataset.sec));
     });
 
-    $('btnDeleteProjects').addEventListener('click',deleteSelectedProjects);
-    $('btnClearProjectSelection').addEventListener('click',()=>{state.selectedProjects.clear();updateProjectSelection();});
+
+
     // New Project Button
     if ($('btnNewProject')) {
       $('btnNewProject').addEventListener('click', () => openEditor(null));
@@ -2569,9 +2595,10 @@
       // Keep the password prompt when the saved setting cannot be read.
     }
     let unlocked = false;
-    if(hostedShowcase&&window.VASTU_CLOUD?.enabled){const response=await fetch('/api/admin?action=status');const status=await response.json();passwordRequired=true;unlocked=status.authenticated;}
+    if(hostedShowcase&&window.VASTU_CLOUD?.enabled){passwordRequired=true;try{const response=await fetch('/api/admin?action=status',{cache:'no-store'});const status=await response.json();unlocked=response.ok&&status.authenticated;}catch{unlocked=false;}}
     try { if(!hostedShowcase||!window.VASTU_CLOUD?.enabled)unlocked=sessionStorage.getItem('vastuchitra-admin-unlocked')==='yes'; } catch {}
 
+    document.body.classList.remove('auth-pending');
     if (!passwordRequired || unlocked){
       lock.classList.add('unlocked');
       document.body.classList.remove('admin-locked');

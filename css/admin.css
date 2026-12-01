@@ -2015,3 +2015,15 @@ input:checked+.slider{background-color:var(--cyan);border-color:var(--cyan);}
 .project-editor-card .editor-pill>span:not(:last-child){display:none!important;}
 .project-editor-card .card.custom-card-text .content,.project-editor-card .card.custom-card-text h3,.project-editor-card .card.custom-card-text .tag,.project-editor-card .card.custom-card-text .sub{color:var(--card-text)!important;}
 .project-editor-card #sec-general>.clean-card .form-row{grid-template-columns:1fr;}
+
+/* Resolve the session before showing a password prompt or the dashboard. */
+body.auth-pending> :not(script){visibility:hidden!important;}
+body.auth-pending::after{content:'Loading Admin…';position:fixed;inset:0;display:grid;place-items:center;background:#090c09;color:#8b958e;font:13px var(--font-ui);z-index:2500;}
+body.auth-pending .admin-lock{transition:none!important;}
+#tab-projects>.pane-header{justify-content:flex-end;margin-bottom:18px;min-height:44px;}
+.project-context-menu{position:fixed;z-index:1800;min-width:210px;max-width:calc(100vw - 16px);padding:6px;border:1px solid #ffffff22;border-radius:14px;background:#141b18;color:#eef4ef;box-shadow:0 16px 45px #0008;animation:projectMenuIn .13s ease-out;}
+.project-context-menu button{display:block;width:100%;min-height:40px;padding:10px 13px;text-align:left;border:0;border-radius:8px;background:transparent;color:inherit;font:500 13px var(--font-ui);cursor:pointer;}
+.project-context-menu button:hover,.project-context-menu button:focus-visible{background:#ffffff12;outline:none;}.project-context-menu .danger{color:#f28c96;}
+@keyframes projectMenuIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.project-context-menu{animation:none;}}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;}

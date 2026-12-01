@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,300..600,0..1" rel="stylesheet">
 <link rel="stylesheet" href="css/admin.css">
 </head>
-<body>
+<body class="admin-locked auth-pending">
 
 <div class="admin-lock" id="adminLock" role="dialog" aria-modal="true" aria-label="Admin access">
   <form class="admin-lock-card" id="adminLoginForm">
@@ -106,10 +106,7 @@
       </div>
 
       <div class="pane-header">
-        <div class="pane-headline">
-          <h2>Interactive Experience Cards</h2>
-          <p>Arrange, edit, and configure touch-screen cards displayed on the launcher.</p>
-        </div>
+
 
         <div class="pane-toolbar">
           <!-- View switcher -->
@@ -135,7 +132,7 @@
       </div>
 
       <!-- Project Cards Grid/List View -->
-      <div class="project-selection-toolbar" aria-label="Project selection"><span id="projectSelectionCount" role="status">0 selected</span><span class="hint">Shift: select range · Ctrl / ⌘: toggle selection</span><button type="button" id="btnClearProjectSelection" class="btn secondary sm" disabled>Clear selection</button><button type="button" id="btnDeleteProjects" class="btn danger-solid sm" disabled>Delete selected</button></div>
+      <span id="projectSelectionCount" class="sr-only" role="status"></span>
       <div class="cards-grid-view" id="projectsList">
         <!-- Dynamically rendered as Big Nice Cards -->
       </div>
