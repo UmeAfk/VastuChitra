@@ -474,6 +474,8 @@
 
       // Event listeners
       function select(event){
+        if(event.shiftKey||event.ctrlKey||event.metaKey)event.preventDefault();
+        window.getSelection()?.removeAllRanges();
         const index=filtered.findIndex(project=>project.id===state.projectSelectionAnchor);
         if(event.shiftKey && index>=0){if(!event.ctrlKey&&!event.metaKey)state.selectedProjects.clear();filtered.slice(Math.min(index,idx),Math.max(index,idx)+1).forEach(project=>state.selectedProjects.add(project.id));}
         else if(event.ctrlKey||event.metaKey||event.target.closest('.project-select-toggle')){if(state.selectedProjects.has(p.id))state.selectedProjects.delete(p.id);else state.selectedProjects.add(p.id);state.projectSelectionAnchor=p.id;}
@@ -482,7 +484,11 @@
       }
       item.addEventListener('click',select);
       item.addEventListener('dblclick',event=>{if(!event.shiftKey&&!event.ctrlKey&&!event.metaKey)openEditor(p);});
-      item.addEventListener('pointerdown',event=>{if(event.shiftKey||event.ctrlKey||event.metaKey)event.preventDefault();});
+      item.addEventListener('pointerdown',event=>{if(event.shiftKey||event.ctrlKey||event.metaKey){event.preventDefault();window.getSelection()?.removeAllRanges();}});
+      item.addEventListener('mousedown',event=>{if(event.button===0&&(event.shiftKey||event.ctrlKey||event.metaKey)){event.preventDefault();window.getSelection()?.removeAllRanges();}});
+      item.addEventListener('selectstart',event=>event.preventDefault());
+      item.addEventListener('dragstart',event=>event.preventDefault());
+      item.querySelectorAll('img').forEach(image=>image.draggable=false);
       item.addEventListener('contextmenu',event=>{event.preventDefault();openProjectMenu(p,item,event.clientX,event.clientY);});
       item.addEventListener('keydown',event=>{if(event.key==='ContextMenu'||event.shiftKey&&event.key==='F10'){event.preventDefault();const rect=item.getBoundingClientRect();openProjectMenu(p,item,rect.left+20,rect.top+20);}});
       let holdTimer;item.addEventListener('pointerdown',event=>{if(event.pointerType==='touch'){holdTimer=setTimeout(()=>openProjectMenu(p,item,event.clientX,event.clientY),550);}});

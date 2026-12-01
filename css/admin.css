@@ -2030,3 +2030,8 @@ body.auth-pending .admin-lock{transition:none!important;}
 
 #projectsList .big-card-item{user-select:none;-webkit-user-select:none;}
 .project-hidden .project-art{filter:saturate(.35);opacity:.65;}.project-hidden-badge{position:absolute;z-index:3;top:12px;right:12px;padding:5px 9px;border:1px solid #ffffff33;border-radius:7px;background:#0b141de6;color:#fff;font-size:11px;letter-spacing:.02em;}
+
+/* Range selection belongs to cards, not their text or artwork. */
+#projectsList,#projectsList .big-card-item,#projectsList .big-card-item *{-webkit-user-select:none!important;user-select:none!important;}
+#projectsList img{-webkit-user-drag:none;}
+#tab-projects .pane-toolbar button,#tab-projects .pane-toolbar button *{-webkit-user-select:none;user-select:none;}
