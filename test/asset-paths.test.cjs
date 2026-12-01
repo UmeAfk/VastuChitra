@@ -10,3 +10,5 @@ test('all shipped catalogues and thumbnail mappings resolve to existing organize
  for(const value of [JSON.parse(fs.readFileSync(path.join(root,'data/site-config.json'))),box.window.VASTUCHITRA,box.window.VASTUCHITRA_CLIENT,box.window.VASTUCHITRA_HERITAGE,box.window.VASTUCHITRA_PREVIEWS])check(value);
  assert.deepEqual(fs.readdirSync(path.join(root,'public')).sort(),['Client','Heritage','Logo','VastuChitra']);
 });
+
+test('the hosted library includes Heritage filenames with Devanagari vowel marks',()=>{const {allowedMedia}=require('../api/admin')._test;for(const file of fs.readdirSync(path.join(root,'public/Heritage'))){if(/\.jpg$/i.test(file))assert.equal(allowedMedia('public/Heritage/'+file),true,file);}});

@@ -1,7 +1,7 @@
 const crypto=require('node:crypto');
 const {migrate}=require('../js/asset-paths');
 const REPO='UmeAfk/VastuChitra',BRANCH='main',CONFIG='data/site-config.json';
-const allowedMedia=path=>/^public\/(Client|Logo|Heritage|VastuChitra)\/[\p{L}\p{N} _+(),.\/-]+\.(webp|png|jpe?g|gif|avif|svg|mp4|webm|pdf)$/iu.test(path)&&!path.split('/').includes('..');
+const allowedMedia=path=>/^public\/(Client|Logo|Heritage|VastuChitra)\/[\p{L}\p{M}\p{N} _+(),.\/-]+\.(webp|png|jpe?g|gif|avif|svg|mp4|webm|pdf)$/iu.test(path)&&!path.split('/').includes('..');
 const same=(a,b)=>{const x=Buffer.from(String(a)),y=Buffer.from(String(b));return x.length===y.length&&crypto.timingSafeEqual(x,y);};
 function session(password,secret,now=Date.now()){const value=String(now+8*60*60*1000);return value+'.'+crypto.createHmac('sha256',secret+password).update(value).digest('hex');}
 function authorized(cookie,password,secret,now=Date.now()){const value=String(cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('vastu_admin='))?.slice(12);if(!value)return false;const [expiry,signature]=value.split('.');return Number(expiry)>now&&same(signature,crypto.createHmac('sha256',secret+password).update(expiry).digest('hex'));}
