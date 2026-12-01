@@ -489,16 +489,9 @@
             </div>
 
             <div class="tile-treatment-editor">
-              <div class="appearance-label"><span class="material-symbols-outlined">dashboard_customize</span><span>Tile Treatment</span></div>
-              <div class="tile-treatment-controls">
-                <label class="tile-control-field" for="fTileStyle"><span>Artwork style</span>
-                  <select id="fTileStyle" class="form-select">
-                    <option value="image">Image / gallery</option>
-                    <option value="gradient">Gradient art</option>
-                    <option value="video">Video tile</option>
-                    <option value="logo">Logo tile</option>
-                  </select>
-                </label>
+              <div class="appearance-label"><span class="material-symbols-outlined">dashboard_customize</span><span>Card visibility</span></div>
+              <div class="tile-treatment-controls" hidden>
+                <input type="hidden" id="fTileStyle" value="image">
                 <label class="tile-control-field tile-style-panel" data-style="gradient"><span>Solid colour</span><span><input id="fTileSolid" type="checkbox"> Use a plain colour</span><input id="fTileColor" type="color" value="#ece6da" aria-label="Card solid colour"></label>
                 <label class="tile-control-field tile-style-panel" data-style="gradient" for="fTileGradient"><span>Gradient preset</span>
                   <select id="fTileGradient" class="form-select">

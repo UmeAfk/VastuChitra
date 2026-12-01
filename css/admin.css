@@ -2035,3 +2035,5 @@ body.auth-pending .admin-lock{transition:none!important;}
 #projectsList,#projectsList .big-card-item,#projectsList .big-card-item *{-webkit-user-select:none!important;user-select:none!important;}
 #projectsList img{-webkit-user-drag:none;}
 #tab-projects .pane-toolbar button,#tab-projects .pane-toolbar button *{-webkit-user-select:none;user-select:none;}
+
+.editor-quick .quick-gradient{display:grid;gap:9px;margin-top:18px;font-size:12px;}.editor-quick .quick-gradient select{width:100%;}

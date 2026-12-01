@@ -1891,6 +1891,8 @@
     const general=$('sec-general');
     const quick=document.createElement('div');quick.className='editor-quick clean-card';quick.innerHTML='<h3>What would you like to make?</h3><div class="quick-types" role="group" aria-label="Card type">'+[['image','Image'],['colour','Colour block'],['text','Text block'],['logo','Logo'],['video','Video'],['gradient','Gradient']].map(([type,label])=>'<button type="button" data-card-type="'+type+'">'+label+'</button>').join('')+'</div><div class="quick-colours"><label>Background<input id="quickBg" type="color" value="#007e83"></label><label>Text colour<input id="quickText" type="color" value="#ffffff"></label></div><div class="quick-art"><button type="button" id="quickPick" class="btn secondary">Choose image</button><span id="quickArtName"></span></div>';
     general.prepend(quick);
+    const gradientField=$('fTileGradient').closest('label');gradientField.classList.add('quick-gradient');quick.appendChild(gradientField);
+
     const info=$('fTitle').closest('.clean-card');info.querySelector('.card-sec-head').textContent='Text';
     const advanced=document.createElement('details');advanced.className='editor-advanced';advanced.innerHTML='<summary>Advanced appearance & technical options</summary>';general.appendChild(advanced);
     const appearance=$('iconSelector').closest('.clean-card');
@@ -1926,6 +1928,7 @@
     const type=style==='gradient'?($('fTileSolid').checked?($('fTileShowTitle').checked?'text':'colour'):'gradient'):style;
     activeTile.editorType=type;
     document.querySelectorAll('[data-card-type]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.cardType===type)));
+    $('fTileGradient').closest('label').hidden=type!=='gradient';
     $('quickBg').value=$('fTileColor').value;$('quickText').value=activeTile.textColor||'#ffffff';
     $('quickBg').closest('label').hidden=style==='image'||style==='video';
     $('quickText').closest('label').hidden=type==='colour';
