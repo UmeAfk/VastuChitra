@@ -238,7 +238,7 @@
     if (hostedShowcase){
       const assets = Array.from({ length:18 }, (_, i) => ({
         name:`project-${i + 1}.webp`, relativePath:`project-${i + 1}.webp`,
-        path:`/public/demo/project-${i + 1}.webp`, kind:'file', mediaType:'image'
+        path:`/public/VastuChitra/project-${i + 1}.webp`, kind:'file', mediaType:'image'
       }));
       if (path === '/api/config' && method === 'POST'){
         throw new Error('Shared saving is not connected. Configure GitHub storage in Vercel before publishing edits.');
@@ -784,7 +784,7 @@
       }
       if(upload.size>3000000)throw new Error('Hosted uploads are limited to 3 MB. Images are optimized automatically; add larger videos through GitHub.');
       const content=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=reject;reader.readAsDataURL(upload);});
-      const response=await fetch('/api/admin?action=upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:upload.name,content})});const result=await response.json();if(!response.ok)throw new Error(result.error||'Upload failed');return result;
+      const response=await fetch('/api/admin?action=upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:upload.name,content,collection:state.settings.presentationMode})});const result=await response.json();if(!response.ok)throw new Error(result.error||'Upload failed');return result;
     }
     const response = await fetch('/api/upload-media', {
       method:'POST', body:file,
@@ -1946,7 +1946,7 @@
     const byPath=new Map();
     function add(src,name){if(!src||typeof src!=='string'||byPath.has(src))return;byPath.set(src,{path:src,name:name||src.split('/').pop(),mediaType:isVideoPath(src)?'video':'image'});}
     state.assets.filter(a=>a.kind!=='folder'&&a.mediaType!=='pdf').forEach(a=>{add(a.path,a.name);if(byPath.has(a.path))Object.assign(byPath.get(a.path),a);});
-    if(state.settings.presentationMode==='personal')for(let n=1;n<=17;n++)add('/public/shreesadhna/'+n+'.webp','Shree Sadhna · '+n);
+    if(state.settings.presentationMode==='personal')for(let n=1;n<=17;n++)add('/public/Client/'+n+'.webp','Shree Sadhna · '+n);
     for(const project of state.projects){
       (project.slides||[]).forEach(slide=>add(typeof slide==='string'?slide:slide.src));add(project.poster);add(project.tile?.logoSrc);
       (project.brochurePages||[]).forEach(page=>add(page.src));
@@ -2125,7 +2125,7 @@
     const image = $('settingsLogoPreview'), src = $('cfgBrandLogoSrc').value.trim();
     const width = Math.min(300,Math.max(80,Number($('cfgBrandLogoWidth').value) || 172));
     image.style.width = width + 'px';
-    if (image.getAttribute('src') !== (src || '/public/logo-ui.png')) image.src = src || '/public/logo-ui.png';
+    if (image.getAttribute('src') !== (src || '/public/Logo/studio-logo.png')) image.src = src || '/public/Logo/studio-logo.png';
     $('settingsLogoStatus').textContent = src ? 'Custom logo' : 'Studio logo';
     $('cfgBrandLogoScale').value = width;
   }
@@ -2147,7 +2147,7 @@
     document.addEventListener('scroll',()=>{clearTimeout(scrollSave);scrollSave=setTimeout(savePosition,150);},{capture:true,passive:true});
     window.addEventListener('pagehide',()=>{clearTimeout(scrollSave);savePosition();});
     $('settingsLogoPreview').addEventListener('error', () => {
-      $('settingsLogoPreview').src = '/public/logo-ui.png';
+      $('settingsLogoPreview').src = '/public/Logo/studio-logo.png';
       $('settingsLogoStatus').textContent = 'Image unavailable · showing studio logo';
     });
     function changeLogoWidth(value){

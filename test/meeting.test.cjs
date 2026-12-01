@@ -150,7 +150,7 @@ test('hosted Client recovers its video catalogue when saved version flags have n
  const saved={settings:{presentationMode:'personal',catalogModesVersion:1,clientCatalogVersion:1,clientWalkthroughVersion:1},projects:[]};
  const {config}=load('',undefined,'vastuchitraa.vercel.app','https:',saved);
  const walkthrough=config.personalProjects.find(project=>project.id==='sadhna-walkthrough');
- assert.ok(walkthrough);assert.equal(walkthrough.slides[0].src,'/public/shreesadhna/Walkthrough.mp4');
+ assert.ok(walkthrough);assert.equal(walkthrough.slides[0].src,'/public/Client/Walkthrough.mp4');
 });
 test('merged studio catalogue restores accents once and preserves edited cards',()=>{
   const saved={settings:{commercialCatalogVersion:1,catalogModesVersion:1},projects:[{id:'meeting-selected',title:'Edited project',slides:[]}],personalProjects:[]};
@@ -167,5 +167,5 @@ test('client feature icons and passive IPDS identity use monochrome artwork',()=
     assert.match(project.tile.logoSrc,/\.svg$/);
   }
   const ipds=config.personalProjects.find(project=>project.id==='sadhna-ipds');
-  assert.equal(ipds.tile.color,'#007e83');assert.equal(ipds.tile.logoSrc,'/public/ipds-white.webp');assert.equal(ipds.action.type,'none');
+  assert.equal(ipds.tile.color,'#007e83');assert.equal(ipds.tile.logoSrc,'/public/Logo/ipds-white.webp');assert.equal(ipds.action.type,'none');
 });

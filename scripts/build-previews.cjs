@@ -10,19 +10,20 @@ async function main(){
   const window = {};
   vm.runInNewContext(await fs.readFile(path.join(root, 'js/projects.js'), 'utf8'), { window });
   const projects = window.VASTUCHITRA.projects.filter(project => !project.id.startsWith('meeting-'));
-  const dir = path.join(root, 'public', 'previews');
+  const dir = path.join(root, 'public', 'VastuChitra','previews');
   let config = {};
   try { config = JSON.parse(await fs.readFile(path.join(root, 'media-config.json'), 'utf8')); }
   catch (error){ if (error.code !== 'ENOENT') throw error; }
   const library = path.resolve(root, config.rootPath || 'assets');
   await fs.mkdir(dir, { recursive:true });
   const previews = {};
-  async function preview(url, file, width){
+  async function preview(url, file, width,collection="VastuChitra"){
+    const target=path.join(root,"public",collection,"previews");await fs.mkdir(target,{recursive:true});
     const key = createHash('sha256').update(url).digest('hex').slice(0,16) + '.webp';
     await sharp(file, { unlimited:true, sequentialRead:true }).rotate()
       .resize({ width, height:width, fit:'inside', withoutEnlargement:true })
-      .webp({ quality:76 }).toFile(path.join(dir,key));
-    return previews[url] = '/public/previews/' + key;
+      .webp({ quality:76 }).toFile(path.join(target,key));
+    return previews[url] = '/public/'+collection+'/previews/' + key;
   }
   const portable = [];
   for (const project of projects){
@@ -41,11 +42,11 @@ async function main(){
     const { id,title,cat,sub,icon,accent,size,desc,specs,fx,interval,dir:direction } = project;
     portable.push({ id,title,cat,sub,icon,accent,size,desc,specs,fx,interval,dir:direction,slides,action:{type:'detail'} });
   }
-  for (const [folder,width] of [['demo',1200],['temple',600]]){
+  for (const [folder,width] of [['VastuChitra',1200],['Heritage',600]]){
     for (const name of await fs.readdir(path.join(root,'public',folder))){
       if (!/\.(webp|jpe?g)$/i.test(name)) continue;
       const url = '/public/' + folder + '/' + encodeURIComponent(name);
-      await preview(url,path.join(root,'public',folder,name),width);
+      await preview(url,path.join(root,'public',folder,name),width,folder);
     }
   }
   await fs.writeFile(path.join(root,'js','portable-media.js'),

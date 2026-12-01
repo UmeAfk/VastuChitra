@@ -4,7 +4,7 @@
   // reliably override that file, so select the bundled showcase on remote hosts.
   const hosted = /^https?:$/.test(location.protocol) && !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const staticMode = hosted || new URLSearchParams(location.search).has('demo') || document.documentElement.dataset.meeting === 'true';
-  const image = n => ({ src: `/public/demo/project-${n}.webp`, pos: '50% 50%' });
+  const image = n => ({ src: `/public/VastuChitra/project-${n}.webp`, pos: '50% 50%' });
   const card = (id, title, cat, sub, size, slides, extra = {}) => ({
     id, title, cat, sub, size, slides, icon: 'frames', accent: 'cyan',
     fx: 'push', interval: 4600, action: { type: 'detail' }, ...extra
@@ -26,7 +26,7 @@
         specs: [['Collection', 'Nine selected architectural views'], ['Experience', 'Touch, swipe, explore']]
       }),
       card('meeting-brand', 'VastuChitra', 'Our studio', 'Ideas. Images. Experiences.', [1, 1], [], {
-        tile: { ...minimal('#007C91', 'cube'), logoSrc: 'public/logo-ui.png', logoIcon: null, style: 'logo' },
+        tile: { ...minimal('#007C91', 'cube'), logoSrc: 'public/Logo/studio-logo.png', logoIcon: null, style: 'logo' },
         desc: 'A living canvas for the work, people, and ideas behind our studio.', icon: 'cube'
       }),
       card('meeting-residences', 'A new perspective.', 'Architecture', 'Details that bring a place to life.', [2, 2], [3,4,10,11].map(image), { fx: 'lift', interval: 5300, accent: 'mint' }),
@@ -93,10 +93,11 @@
   const artwork = { 'meeting-about':14, 'meeting-journal':13, 'meeting-team':11 };
   showcase.projects.forEach(project => {
     if (!project.slides.length){
-      project.slides = artwork[project.id] ? [image(artwork[project.id])] : [{ src:'/public/logo-ui.png' }];
+      project.slides = artwork[project.id] ? [image(artwork[project.id])] : [{ src:'/public/Logo/studio-logo.png' }];
     }
   });
   function normalizeCollections(config){
+    config=window.VASTU_ASSET_PATHS?.migrate(config)||config;
     const settings = { ...config.settings };
     // Earlier versions used personal for the temple collection.
     if (settings.catalogModesVersion !== 1 && settings.presentationMode === 'personal') settings.presentationMode = 'heritage';
@@ -162,26 +163,26 @@
       settings.clientSuppliedArtVersion=1;
     }
     if(settings.clientWalkthroughVersion!==2){
-      clientProjects=clientProjects.map(project=>project.id==='sadhna-walkthrough' ? {...project,slides:[{src:'/public/shreesadhna/Walkthrough.mp4'}],poster:'/public/shreesadhna/walkthrough-poster.webp',sub:'Shree Sadhna walkthrough film',desc:'Watch the Shree Sadhna architectural walkthrough.',tile:{...project.tile,style:'image'},action:{type:'detail'}} : project);
+      clientProjects=clientProjects.map(project=>project.id==='sadhna-walkthrough' ? {...project,slides:[{src:'/public/Client/Walkthrough.mp4'}],poster:'/public/Client/walkthrough-poster.webp',sub:'Shree Sadhna walkthrough film',desc:'Watch the Shree Sadhna architectural walkthrough.',tile:{...project.tile,style:'image'},action:{type:'detail'}} : project);
       settings.clientWalkthroughVersion=2;
     }
     if(settings.clientReraDocumentVersion!==1){
-      clientProjects=clientProjects.map(project=>project.id==='sadhna-rera' ? {...project,reraNumber:'FFDFH541316556854H',slides:[{src:'/public/shreesadhna/rera-document.webp'}],action:{type:'detail'}} : project);
+      clientProjects=clientProjects.map(project=>project.id==='sadhna-rera' ? {...project,reraNumber:'FFDFH541316556854H',slides:[{src:'/public/Client/rera-document.webp'}],action:{type:'detail'}} : project);
       settings.clientReraDocumentVersion=1;
     }
     if(settings.clientOverviewImageVersion!==1){
-      clientProjects=clientProjects.map(project=>project.id==='sadhna-overview' ? {...project,slides:[{src:'/public/shreesadhna/8.webp',pos:'50% 50%'}]} : project);
+      clientProjects=clientProjects.map(project=>project.id==='sadhna-overview' ? {...project,slides:[{src:'/public/Client/8.webp',pos:'50% 50%'}]} : project);
       settings.clientOverviewImageVersion=1;
     }
     if(settings.clientVrImageVersion!==1){
-      clientProjects=clientProjects.map(project=>project.id==='sadhna-vr' ? {...project,tile:{...project.tile,style:'logo',logoIcon:null,logoSrc:'/public/shreesadhna/vr-headset.webp?v=2'}} : project);
+      clientProjects=clientProjects.map(project=>project.id==='sadhna-vr' ? {...project,tile:{...project.tile,style:'logo',logoIcon:null,logoSrc:'/public/Client/vr-icon.webp?v=2'}} : project);
       settings.clientVrImageVersion=1;
     }
     if(settings.clientWhiteIconsVersion!==2 && window.VASTUCHITRA_CLIENT_WHITE_ICONS){
       clientProjects=window.VASTUCHITRA_CLIENT_WHITE_ICONS(clientProjects);settings.clientWhiteIconsVersion=2;
     }
     if(settings.clientPartnersArtworkVersion!==1){
-      clientProjects=clientProjects.map(project=>project.id==='sadhna-partners' ? {...project,tile:{...project.tile,style:'logo',logoSrc:'/public/shreesadhna/brand-partners-card.webp',logoIcon:null,color:'#623c78',iconArtwork:true,showTitle:true,showCategory:false,showDescription:false}} : project);
+      clientProjects=clientProjects.map(project=>project.id==='sadhna-partners' ? {...project,tile:{...project.tile,style:'logo',logoSrc:'/public/Client/brand-partners-card.webp',logoIcon:null,color:'#623c78',iconArtwork:true,showTitle:true,showCategory:false,showDescription:false}} : project);
       settings.clientPartnersArtworkVersion=1;
     }
     if(settings.clientIpdsTileVersion!==1 && window.VASTUCHITRA_CLIENT){
@@ -190,7 +191,7 @@
       clientProjects=clientProjects.map(project=>project.id==='sadhna-mep'&&JSON.stringify(project.size)==='[3,1]'&&project.canvasPosition?.row===8&&project.canvasPosition?.col===5 ? {...project,size:[2,1],canvasPosition:{col:6,row:8}} : project);
       settings.clientIpdsTileVersion=1;
     }
-    clientProjects=clientProjects.map(project=>project.id==='sadhna-ipds' ? {...project,action:{type:'none'},tile:{...project.tile,color:'#007e83',style:'logo',logoSrc:'/public/ipds-white.webp',iconArtwork:true,showTitle:false,showCategory:false,showDescription:false}} : project);
+    clientProjects=clientProjects.map(project=>project.id==='sadhna-ipds' ? {...project,action:{type:'none'},tile:{...project.tile,color:'#007e83',style:'logo',logoSrc:'/public/Logo/ipds-white.webp',iconArtwork:true,showTitle:false,showCategory:false,showDescription:false}} : project);
     return { ...config, settings, personalProjects:window.VASTUCHITRA_CLIENT_ASSETS ? window.VASTUCHITRA_CLIENT_ASSETS(clientProjects) : clientProjects };
   }
   window.VASTUCHITRA_COMMERCIAL = (config, offline = false) => {

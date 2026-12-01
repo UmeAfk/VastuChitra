@@ -62,9 +62,9 @@ const root = document.documentElement;
 document.body.classList.toggle('hide-brand-logo',CFG.showBrandLogo === false);
 const headerLogo = document.querySelector('.launcher-logo');
 headerLogo.style.width = clamp(Number(CFG.brandLogoWidth) || 172,80,300) + 'px';
-if(CLIENT){headerLogo.src='/public/sadhna-header.webp';headerLogo.classList.add('client-project-logo');}
+if(CLIENT){headerLogo.src='/public/Logo/client-logo.webp';headerLogo.classList.add('client-project-logo');}
 if (!CLIENT && CFG.brandLogoSrc){
-  headerLogo.addEventListener('error', () => { headerLogo.src = '/public/logo-ui.png'; }, {once:true});
+  headerLogo.addEventListener('error', () => { headerLogo.src = '/public/Logo/studio-logo.png'; }, {once:true});
   headerLogo.src = CFG.brandLogoSrc;
 }
 const speedFactor = 100 / clamp(parseInt(CFG.transitionSpeed) || 100, 50, 180);
@@ -1375,7 +1375,7 @@ function openDetail(p){
   document.querySelector('.detail').classList.toggle('rera-document-view',!!reraOnly);
   if(reraOnly){
     detailHero.replaceChildren();detailThumbs.replaceChildren();
-    const image=document.createElement('img');image.className='rera-document-image';image.src=list[0]?.src || '/public/shreesadhna/rera-document.webp';image.alt='RERA document';image.decoding='async';
+    const image=document.createElement('img');image.className='rera-document-image';image.src=list[0]?.src || '/public/Client/rera-document.webp';image.alt='RERA document';image.decoding='async';
     const number=document.createElement('p');number.className='rera-registration';number.textContent='RERA: '+p.reraNumber;
     detailHero.append(image,number);showView('detail');return;
   }
@@ -1422,7 +1422,7 @@ function openDetail(p){
   if (team) detailHero.appendChild(team);
   else if (!list.length){
     const logo = document.createElement('img');
-    logo.src = p.tile?.logoSrc || 'public/logo-ui.png';
+    logo.src = p.tile?.logoSrc || 'public/Logo/studio-logo.png';
     logo.alt = p.title;
     logo.className = 'detail-wordmark';
     detailHero.appendChild(logo);

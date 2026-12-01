@@ -212,39 +212,39 @@ window.VASTUCHITRA = {
       ],
       "slides": [
         {
-          "src": "/public/demo/project-1.webp",
+          "src": "/public/VastuChitra/project-1.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-2.webp",
+          "src": "/public/VastuChitra/project-2.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-3.webp",
+          "src": "/public/VastuChitra/project-3.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-4.webp",
+          "src": "/public/VastuChitra/project-4.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-5.webp",
+          "src": "/public/VastuChitra/project-5.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-6.webp",
+          "src": "/public/VastuChitra/project-6.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-7.webp",
+          "src": "/public/VastuChitra/project-7.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-8.webp",
+          "src": "/public/VastuChitra/project-8.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-9.webp",
+          "src": "/public/VastuChitra/project-9.webp",
           "pos": "50% 50%"
         }
       ],
@@ -278,19 +278,19 @@ window.VASTUCHITRA = {
       ],
       "slides": [
         {
-          "src": "/public/demo/project-3.webp",
+          "src": "/public/VastuChitra/project-3.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-4.webp",
+          "src": "/public/VastuChitra/project-4.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-10.webp",
+          "src": "/public/VastuChitra/project-10.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-11.webp",
+          "src": "/public/VastuChitra/project-11.webp",
           "pos": "50% 50%"
         }
       ],
@@ -313,7 +313,7 @@ window.VASTUCHITRA = {
       ],
       "slides": [
         {
-          "src": "/public/demo/project-14.webp",
+          "src": "/public/VastuChitra/project-14.webp",
           "pos": "50% 50%"
         }
       ],
@@ -351,7 +351,7 @@ window.VASTUCHITRA = {
       ],
       "slides": [
         {
-          "src": "/public/demo/project-13.webp",
+          "src": "/public/VastuChitra/project-13.webp",
           "pos": "50% 50%"
         }
       ],
@@ -389,15 +389,15 @@ window.VASTUCHITRA = {
       ],
       "slides": [
         {
-          "src": "/public/demo/project-5.webp",
+          "src": "/public/VastuChitra/project-5.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-6.webp",
+          "src": "/public/VastuChitra/project-6.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-12.webp",
+          "src": "/public/VastuChitra/project-12.webp",
           "pos": "50% 50%"
         }
       ],
@@ -420,15 +420,15 @@ window.VASTUCHITRA = {
       ],
       "slides": [
         {
-          "src": "/public/demo/project-7.webp",
+          "src": "/public/VastuChitra/project-7.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-2.webp",
+          "src": "/public/VastuChitra/project-2.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-13.webp",
+          "src": "/public/VastuChitra/project-13.webp",
           "pos": "50% 50%"
         }
       ],
@@ -462,7 +462,7 @@ window.VASTUCHITRA = {
       ],
       "slides": [
         {
-          "src": "/public/demo/project-11.webp",
+          "src": "/public/VastuChitra/project-11.webp",
           "pos": "50% 50%"
         }
       ],
@@ -525,11 +525,11 @@ window.VASTUCHITRA = {
       ],
       "slides": [
         {
-          "src": "/public/demo/project-14.webp",
+          "src": "/public/VastuChitra/project-14.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-15.webp",
+          "src": "/public/VastuChitra/project-15.webp",
           "pos": "50% 50%"
         }
       ],
@@ -558,15 +558,15 @@ window.VASTUCHITRA = {
       ],
       "slides": [
         {
-          "src": "/public/demo/project-16.webp",
+          "src": "/public/VastuChitra/project-16.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-5.webp",
+          "src": "/public/VastuChitra/project-5.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-12.webp",
+          "src": "/public/VastuChitra/project-12.webp",
           "pos": "50% 50%"
         }
       ],
@@ -590,15 +590,15 @@ window.VASTUCHITRA = {
       ],
       "slides": [
         {
-          "src": "/public/demo/project-17.webp",
+          "src": "/public/VastuChitra/project-17.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-6.webp",
+          "src": "/public/VastuChitra/project-6.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-1.webp",
+          "src": "/public/VastuChitra/project-1.webp",
           "pos": "50% 50%"
         }
       ],
@@ -622,11 +622,11 @@ window.VASTUCHITRA = {
       ],
       "slides": [
         {
-          "src": "/public/demo/project-18.webp",
+          "src": "/public/VastuChitra/project-18.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-7.webp",
+          "src": "/public/VastuChitra/project-7.webp",
           "pos": "50% 50%"
         }
       ],
@@ -650,15 +650,15 @@ window.VASTUCHITRA = {
       ],
       "slides": [
         {
-          "src": "/public/demo/project-8.webp",
+          "src": "/public/VastuChitra/project-8.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-9.webp",
+          "src": "/public/VastuChitra/project-9.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/demo/project-13.webp",
+          "src": "/public/VastuChitra/project-13.webp",
           "pos": "50% 50%"
         }
       ],
@@ -1390,7 +1390,7 @@ window.VASTUCHITRA = {
       ],
       "slides": [
         {
-          "src": "/public/temple/Brihadishwara%20Temple%2C%20Tanjavur%2C%20TN.jpg",
+          "src": "/public/Heritage/Brihadishwara%20Temple%2C%20Tanjavur%2C%20TN.jpg",
           "pos": "50% 42%"
         }
       ],
@@ -1429,11 +1429,11 @@ window.VASTUCHITRA = {
       ],
       "slides": [
         {
-          "src": "/public/temple/Ayodhya%20Ram%20Mandir%20picture.jpg",
+          "src": "/public/Heritage/Ayodhya%20Ram%20Mandir%20picture.jpg",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/temple/%E0%A4%85%E0%A4%AF%E0%A5%8B%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%B0%E0%A4%BE%E0%A4%AE%20%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0.jpg",
+          "src": "/public/Heritage/%E0%A4%85%E0%A4%AF%E0%A5%8B%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%B0%E0%A4%BE%E0%A4%AE%20%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0.jpg",
           "pos": "50% 50%"
         }
       ],
@@ -1472,11 +1472,11 @@ window.VASTUCHITRA = {
       ],
       "slides": [
         {
-          "src": "/public/temple/Prem%20mandir%20Vrindavan.jpg",
+          "src": "/public/Heritage/Prem%20mandir%20Vrindavan.jpg",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/temple/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%AE%20%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0%20%E0%A4%B5%E0%A5%83%E0%A4%82%E0%A4%A6%E0%A4%BE%E0%A4%B5%E0%A4%A8%20%E0%A4%A4%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A5%80%E0%A4%B0%E0%A5%87%E0%A4%82.jpg",
+          "src": "/public/Heritage/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%AE%20%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0%20%E0%A4%B5%E0%A5%83%E0%A4%82%E0%A4%A6%E0%A4%BE%E0%A4%B5%E0%A4%A8%20%E0%A4%A4%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A5%80%E0%A4%B0%E0%A5%87%E0%A4%82.jpg",
           "pos": "50% 50%"
         }
       ],
@@ -1515,7 +1515,7 @@ window.VASTUCHITRA = {
       ],
       "slides": [
         {
-          "src": "/public/temple/Majestic%20Murudeshwar.jpg",
+          "src": "/public/Heritage/Majestic%20Murudeshwar.jpg",
           "pos": "50% 38%"
         }
       ],
@@ -1554,7 +1554,7 @@ window.VASTUCHITRA = {
       ],
       "slides": [
         {
-          "src": "/public/temple/The%20Last%20Road%20of%20India%20-%20Dhanushkodi%2C%20Tamilnadu%2C%20INDIA.jpg",
+          "src": "/public/Heritage/The%20Last%20Road%20of%20India%20-%20Dhanushkodi%2C%20Tamilnadu%2C%20INDIA.jpg",
           "pos": "50% 50%"
         }
       ],
@@ -1593,7 +1593,7 @@ window.VASTUCHITRA = {
       ],
       "slides": [
         {
-          "src": "/public/temple/Kanyakumari%20Thiruvalluvar.jpg",
+          "src": "/public/Heritage/Kanyakumari%20Thiruvalluvar.jpg",
           "pos": "50% 0%"
         }
       ],
@@ -1644,7 +1644,7 @@ window.VASTUCHITRA = {
       "source": "https://narmada.nic.in/tourist-place/statue-of-unity-kevadia/",
       "slides": [
         {
-          "src": "/public/temple/Statue%20of%20Unity%20Aerial%20Drone%20View%20_%208K%20Cinematic%20Night%20Glow.jpg",
+          "src": "/public/Heritage/Statue%20of%20Unity%20Aerial%20Drone%20View%20_%208K%20Cinematic%20Night%20Glow.jpg",
           "pos": "50% 25.3%"
         }
       ],
@@ -1685,7 +1685,7 @@ window.VASTUCHITRA = {
       "interval": 6500,
       "slides": [
         {
-          "src": "/public/shreesadhna/8.webp",
+          "src": "/public/Client/8.webp",
           "pos": "50% 50%"
         }
       ],
@@ -1737,71 +1737,71 @@ window.VASTUCHITRA = {
       "interval": 6500,
       "slides": [
         {
-          "src": "/public/shreesadhna/1.webp",
+          "src": "/public/Client/1.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/shreesadhna/2.webp",
+          "src": "/public/Client/2.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/shreesadhna/3.webp",
+          "src": "/public/Client/3.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/shreesadhna/4.webp",
+          "src": "/public/Client/4.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/shreesadhna/5.webp",
+          "src": "/public/Client/5.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/shreesadhna/6.webp",
+          "src": "/public/Client/6.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/shreesadhna/7.webp",
+          "src": "/public/Client/7.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/shreesadhna/8.webp",
+          "src": "/public/Client/8.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/shreesadhna/9.webp",
+          "src": "/public/Client/9.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/shreesadhna/10.webp",
+          "src": "/public/Client/10.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/shreesadhna/11.webp",
+          "src": "/public/Client/11.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/shreesadhna/12.webp",
+          "src": "/public/Client/12.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/shreesadhna/13.webp",
+          "src": "/public/Client/13.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/shreesadhna/14.webp",
+          "src": "/public/Client/14.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/shreesadhna/15.webp",
+          "src": "/public/Client/15.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/shreesadhna/16.webp",
+          "src": "/public/Client/16.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/shreesadhna/17.webp",
+          "src": "/public/Client/17.webp",
           "pos": "50% 50%"
         }
       ],
@@ -1870,7 +1870,7 @@ window.VASTUCHITRA = {
       "interval": 6500,
       "slides": [
         {
-          "src": "/public/shreesadhna/rera-document.webp"
+          "src": "/public/Client/rera-document.webp"
         }
       ],
       "action": {
@@ -1881,7 +1881,7 @@ window.VASTUCHITRA = {
         "frame": false,
         "color": "#bd4a2c",
         "logoIcon": null,
-        "logoSrc": "/public/shreesadhna/rera-icon.webp",
+        "logoSrc": "/public/Client/rera-icon.webp",
         "showTitle": true,
         "showCategory": false,
         "showDescription": false,
@@ -1924,7 +1924,7 @@ window.VASTUCHITRA = {
       "interval": 6500,
       "slides": [
         {
-          "src": "/public/shreesadhna/Walkthrough.mp4"
+          "src": "/public/Client/Walkthrough.mp4"
         }
       ],
       "action": {
@@ -1938,7 +1938,7 @@ window.VASTUCHITRA = {
       "tile": {
         "style": "image"
       },
-      "poster": "/public/shreesadhna/walkthrough-poster.webp"
+      "poster": "/public/Client/walkthrough-poster.webp"
     },
     {
       "id": "sadhna-vr",
@@ -1970,7 +1970,7 @@ window.VASTUCHITRA = {
         "showTitle": true,
         "showCategory": false,
         "showDescription": false,
-        "logoSrc": "/public/shreesadhna/vr-icon.webp",
+        "logoSrc": "/public/Client/vr-icon.webp",
         "color": "#5737b0",
         "logoIcon": null,
         "iconArtwork": true
@@ -1997,7 +1997,7 @@ window.VASTUCHITRA = {
       "interval": 6500,
       "slides": [
         {
-          "src": "/public/shreesadhna/7.webp",
+          "src": "/public/Client/7.webp",
           "pos": "50% 50%"
         }
       ],
@@ -2067,7 +2067,7 @@ window.VASTUCHITRA = {
       "interval": 6500,
       "slides": [
         {
-          "src": "/public/shreesadhna/4.webp",
+          "src": "/public/Client/4.webp",
           "pos": "50% 50%"
         }
       ],
@@ -2106,15 +2106,15 @@ window.VASTUCHITRA = {
       "interval": 6500,
       "slides": [
         {
-          "src": "/public/shreesadhna/8.webp",
+          "src": "/public/Client/8.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/shreesadhna/9.webp",
+          "src": "/public/Client/9.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/shreesadhna/4.webp",
+          "src": "/public/Client/4.webp",
           "pos": "50% 50%"
         }
       ],
@@ -2143,7 +2143,7 @@ window.VASTUCHITRA = {
       "interval": 6500,
       "slides": [
         {
-          "src": "/public/shreesadhna/1.webp",
+          "src": "/public/Client/1.webp",
           "pos": "50% 50%"
         }
       ],
@@ -2167,7 +2167,7 @@ window.VASTUCHITRA = {
       "brochurePages": [
         {
           "layout": "cover",
-          "src": "/public/shreesadhna/3.webp",
+          "src": "/public/Client/3.webp",
           "eyebrow": "Project publication · Preview edition",
           "title": "Shree Sadhna",
           "body": "A place to make your own.\nStudio preview artwork."
@@ -2180,7 +2180,7 @@ window.VASTUCHITRA = {
         },
         {
           "layout": "photo",
-          "src": "/public/shreesadhna/1.webp",
+          "src": "/public/Client/1.webp",
           "eyebrow": "02 / Shared spaces",
           "title": "Room for everyday moments.",
           "body": "Preview render from the studio library."
@@ -2193,7 +2193,7 @@ window.VASTUCHITRA = {
         },
         {
           "layout": "photo",
-          "src": "/public/shreesadhna/1.webp",
+          "src": "/public/Client/1.webp",
           "eyebrow": "04 / Interior studies",
           "title": "Spaces within.",
           "body": "Preview render from the studio library."
@@ -2206,7 +2206,7 @@ window.VASTUCHITRA = {
         },
         {
           "layout": "photo",
-          "src": "/public/shreesadhna/8.webp",
+          "src": "/public/Client/8.webp",
           "eyebrow": "06 / Beyond the building",
           "title": "Another point of view.",
           "body": "Preview render from the studio library."
@@ -2235,7 +2235,7 @@ window.VASTUCHITRA = {
       "interval": 6500,
       "slides": [
         {
-          "src": "/public/shreesadhna/15.webp",
+          "src": "/public/Client/15.webp",
           "pos": "50% 50%"
         }
       ],
@@ -2305,7 +2305,7 @@ window.VASTUCHITRA = {
       "interval": 6500,
       "slides": [
         {
-          "src": "/public/shreesadhna/14.webp",
+          "src": "/public/Client/14.webp",
           "pos": "50% 50%"
         }
       ],
@@ -2344,7 +2344,7 @@ window.VASTUCHITRA = {
       "interval": 6500,
       "slides": [
         {
-          "src": "/public/shreesadhna/9.webp",
+          "src": "/public/Client/9.webp",
           "pos": "50% 50%"
         }
       ],
@@ -2419,7 +2419,7 @@ window.VASTUCHITRA = {
         "showTitle": true,
         "showCategory": false,
         "showDescription": false,
-        "logoSrc": "/public/shreesadhna/team-icon.webp",
+        "logoSrc": "/public/Client/team-icon.webp",
         "color": "#007e83",
         "logoIcon": null,
         "iconArtwork": true
@@ -2464,7 +2464,7 @@ window.VASTUCHITRA = {
       "interval": 6500,
       "slides": [
         {
-          "src": "/public/shreesadhna/8.webp",
+          "src": "/public/Client/8.webp",
           "pos": "50% 50%"
         }
       ],
@@ -2527,7 +2527,7 @@ window.VASTUCHITRA = {
         "showTitle": true,
         "showCategory": false,
         "showDescription": false,
-        "logoSrc": "/public/shreesadhna/brand-partners.webp",
+        "logoSrc": "/public/Client/brand-partners-card.webp",
         "color": "#ffffff",
         "logoIcon": null
       },
@@ -2584,7 +2584,7 @@ window.VASTUCHITRA = {
       "interval": 6500,
       "slides": [
         {
-          "src": "/public/shreesadhna/6.webp",
+          "src": "/public/Client/6.webp",
           "pos": "50% 50%"
         }
       ],
@@ -2645,11 +2645,11 @@ window.VASTUCHITRA = {
       "interval": 6500,
       "slides": [
         {
-          "src": "/public/shreesadhna/3.webp",
+          "src": "/public/Client/3.webp",
           "pos": "50% 50%"
         },
         {
-          "src": "/public/shreesadhna/14.webp",
+          "src": "/public/Client/14.webp",
           "pos": "50% 50%"
         }
       ],
@@ -2696,7 +2696,7 @@ window.VASTUCHITRA = {
       "interval": 6500,
       "slides": [
         {
-          "src": "/public/shreesadhna/17.webp",
+          "src": "/public/Client/17.webp",
           "pos": "50% 50%"
         }
       ],
@@ -2752,7 +2752,7 @@ window.VASTUCHITRA = {
       "tile": {
         "style": "logo",
         "color": "#ffffff",
-        "logoSrc": "/public/dlogo.png",
+        "logoSrc": "/public/Logo/ipds-white.webp",
         "showTitle": false,
         "showCategory": false,
         "showDescription": false,

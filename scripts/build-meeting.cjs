@@ -27,7 +27,7 @@ const images = [
   let config = { rootPath: 'assets' };
   try { config = JSON.parse(fs.readFileSync(path.join(root, 'media-config.json'), 'utf8')); } catch {}
   const mediaRoot = path.resolve(root, config.rootPath || 'assets');
-  const output = path.join(root, 'public', 'demo');
+  const output = path.join(root, 'public', 'VastuChitra');
   fs.mkdirSync(output, { recursive: true });
   // Process large source renders sequentially to keep peak memory predictable.
   for (const [index, filename] of images.entries()) {
@@ -40,20 +40,16 @@ const images = [
       .webp({ quality: 83 }).toFile(destination);
   }
   const dist = path.join(root, 'meeting-dist');
+  if(path.dirname(path.resolve(dist))!==path.resolve(root)||path.basename(dist)!=='meeting-dist')throw Error('Unsafe build output path');
+  fs.rmSync(dist,{recursive:true,force:true});
   fs.mkdirSync(dist, { recursive: true });
   for (const folder of ['css', 'js']) fs.mkdirSync(path.join(dist, folder), { recursive: true });
   fs.copyFileSync(path.join(root, 'css', 'styles.css'), path.join(dist, 'css', 'styles.css'));
   fs.copyFileSync(path.join(root, 'css', 'admin.css'), path.join(dist, 'css', 'admin.css'));
   fs.copyFileSync(path.join(root, 'admin.html'), path.join(dist, 'admin.html'));
-  for (const name of ['script.js', 'contact.js', 'contact-admin.js', 'cloud-config.js', 'view-state.js', 'settings.js', 'client.js', 'client-theme.js', 'brochure.js', 'meeting.js', 'heritage.js', 'portable-media.js', 'canvas.js', 'grid-layout.js', 'layout-history.js', 'admin.js']) fs.copyFileSync(path.join(root, 'js', name), path.join(dist, 'js', name));
+  for (const name of ['asset-paths.js', 'script.js', 'contact.js', 'contact-admin.js', 'cloud-config.js', 'view-state.js', 'settings.js', 'client.js', 'client-theme.js', 'brochure.js', 'meeting.js', 'heritage.js', 'portable-media.js', 'canvas.js', 'grid-layout.js', 'layout-history.js', 'admin.js']) fs.copyFileSync(path.join(root, 'js', name), path.join(dist, 'js', name));
   fs.mkdirSync(path.join(dist, 'public'), { recursive: true });
-  fs.copyFileSync(path.join(root, 'public', 'logo-ui.png'), path.join(dist, 'public', 'logo-ui.png'));
-  fs.copyFileSync(path.join(root,'public','dlogo.png'),path.join(dist,'public','dlogo.png'));
-  fs.copyFileSync(path.join(root,'public','sadhna-logo.webp'),path.join(dist,'public','sadhna-logo.webp'));
-  fs.cpSync(path.join(root,'public','shreesadhna'),path.join(dist,'public','shreesadhna'),{recursive:true,filter:src=>!src.endsWith('.jpg')});
-  fs.cpSync(output, path.join(dist, 'public', 'demo'), { recursive: true });
-  fs.cpSync(path.join(root, 'public', 'temple'), path.join(dist, 'public', 'temple'), { recursive: true });
-  fs.cpSync(path.join(root, 'public', 'previews'), path.join(dist, 'public', 'previews'), { recursive: true });
+  for(const collection of ['Client','Logo','Heritage','VastuChitra']) fs.cpSync(path.join(root,'public',collection),path.join(dist,'public',collection),{recursive:true});
   // Ship only the meeting catalogue, without machine paths or the saved project catalogue.
   fs.writeFileSync(path.join(dist, 'js', 'projects.js'), 'window.VASTUCHITRA = { settings: {}, projects: [] };\n');
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8')

@@ -1,7 +1,7 @@
 // A single development, explored through individual editable experience cards.
 // Artwork is from the bundled studio library until the client's assets are supplied.
 (() => {
-  const image = n => ({src:`/public/shreesadhna/${(n-1)%17+1}.webp`,pos:'50% 50%'});
+  const image = n => ({src:`/public/Client/${(n-1)%17+1}.webp`,pos:'50% 50%'});
   const make = (key,title,cat,sub,size,kind,extra={}) => ({
     id:`sadhna-${key}`,title,cat,sub,size,clientKind:kind,icon:'frames',accent:'gold',
     fx:'fade',interval:6500,slides:[],action:{type:'detail'},...extra
@@ -21,11 +21,11 @@
     }),
     block('clay','#bb623f'),
     make('rera','The details, on record.','02 / RERA & project facts','Registration details to be added',[2,1],'rera',{
-      reraNumber:'FFDFH541316556854H',slides:[{src:'/public/shreesadhna/rera-document.webp'}],tile:paper('#e2ddcc'),icon:'blueprint',desc:'The official project registration, approved details and relevant documents will live here. No registration number has been supplied.',
+      reraNumber:'FFDFH541316556854H',slides:[{src:'/public/Client/rera-document.webp'}],tile:paper('#e2ddcc'),icon:'blueprint',desc:'The official project registration, approved details and relevant documents will live here. No registration number has been supplied.',
       specs:[['RERA registration','To be added'],['Registered project name','To be confirmed'],['Authority / official record','To be added']]
     }),
     make('walkthrough','Step inside.','03 / Walkthrough film','The project, in motion.',[3,2],'film',{
-      slides:[{src:'/public/shreesadhna/Walkthrough.mp4'}],poster:'/public/shreesadhna/walkthrough-poster.webp',icon:'reel',desc:'Watch the Shree Sadhna architectural walkthrough.'
+      slides:[{src:'/public/Client/Walkthrough.mp4'}],poster:'/public/Client/walkthrough-poster.webp',icon:'reel',desc:'Watch the Shree Sadhna architectural walkthrough.'
     }),
     make('ar','Bring it into your space.','04 / Augmented reality','AR experience to be connected',[2,1],'ar',{
       tile:paper('#d9e0ce'),icon:'ar',desc:'A dedicated entry to the project’s augmented reality model. Add the hosted AR experience URL in this card’s Action settings.'
@@ -77,7 +77,7 @@
       desc:'A place for the architectural concept, site response, design decisions and material story. The current images are studio preview artwork; add the approved Shree Sadhna design narrative here.',
       specs:[['Architectural concept','To be added'],['Site response','To be added'],['Materials & character','To be added']]
     }),
-    make('ipds','IPDS','Studio logo','',[1,1],'brand',{tile:{style:'logo',color:'#007e83',logoSrc:'/public/ipds-white.webp',iconArtwork:true,showTitle:false,showCategory:false,showDescription:false,frame:false},action:{type:'none'}}),
+    make('ipds','IPDS','Studio logo','',[1,1],'brand',{tile:{style:'logo',color:'#007e83',logoSrc:'/public/Logo/ipds-white.webp',iconArtwork:true,showTitle:false,showCategory:false,showDescription:false,frame:false},action:{type:'none'}}),
     make('mep','MEP & coordination','MEP & coordination','Building systems, brought together',[2,2],'mep',{
       tile:paper('#d5d8cc'),icon:'model',
       desc:'Explore the mechanical, electrical and plumbing systems behind the project. Add approved diagrams, coordination views and system information, or connect a model viewer through this card’s Action settings.',
@@ -101,13 +101,13 @@
   window.VASTUCHITRA_CLIENT_NAMES=titles;
   window.VASTUCHITRA_CLIENT_LABELS=labels;
   window.VASTUCHITRA_BROCHURE_PAGES = [
-    {layout:'cover',src:'/public/shreesadhna/3.webp',eyebrow:'Project publication · Preview edition',title:'Shree Sadhna',body:'A place to make your own.\nStudio preview artwork.'},
+    {layout:'cover',src:'/public/Client/3.webp',eyebrow:'Project publication · Preview edition',title:'Shree Sadhna',body:'A place to make your own.\nStudio preview artwork.'},
     {layout:'text',eyebrow:'01 / A first look',title:'A project,\nin perspective.',body:'Architecture. Shared spaces. The views beyond your window.\n\nExplore this sample publication through images and project notes. Final project information and approved artwork will replace this preview edition.'},
-    {layout:'photo',src:'/public/shreesadhna/1.webp',eyebrow:'02 / Shared spaces',title:'Room for everyday moments.',body:'Preview render from the studio library.'},
+    {layout:'photo',src:'/public/Client/1.webp',eyebrow:'02 / Shared spaces',title:'Room for everyday moments.',body:'Preview render from the studio library.'},
     {layout:'text',eyebrow:'03 / The architecture',title:'The details\nmake the difference.',body:'Use this page for the design story, materials, finishes and amenities.\n\nProject-specific information is to be added after client approval.'},
-    {layout:'photo',src:'/public/shreesadhna/1.webp',eyebrow:'04 / Interior studies',title:'Spaces within.',body:'Preview render from the studio library.'},
+    {layout:'photo',src:'/public/Client/1.webp',eyebrow:'04 / Interior studies',title:'Spaces within.',body:'Preview render from the studio library.'},
     {layout:'plan',eyebrow:'05 / Plans & layouts',title:'A closer look\nat the plan.',body:'Approved floor plans have not been supplied yet.\n\nAdd a plan image to this page in Admin. Plan images are shown in full so dimensions and annotations remain visible.'},
-    {layout:'photo',src:'/public/shreesadhna/8.webp',eyebrow:'06 / Beyond the building',title:'Another point of view.',body:'Preview render from the studio library.'},
+    {layout:'photo',src:'/public/Client/8.webp',eyebrow:'06 / Beyond the building',title:'Another point of view.',body:'Preview render from the studio library.'},
     {layout:'text',eyebrow:'Shree Sadhna',title:'The next chapter.',body:'This is a sample project publication.\n\nDeveloper details, location, RERA registration, specifications and contact information are to be added. All imagery currently shown is studio preview artwork.'}
   ];
   window.VASTUCHITRA_CLIENT.find(project=>project.clientKind==='documents').brochurePages = window.VASTUCHITRA_BROCHURE_PAGES;
@@ -123,15 +123,15 @@
   window.VASTUCHITRA_CLIENT_ASSETS = projects => projects.map(project=>{
     if(!project.id.startsWith('sadhna-'))return project;
     const key=project.id.replace('sadhna-','');
-    const replace=src=>typeof src==='string' ? src.replace(/\/public\/demo\/project-(\d+)\.webp/g,(_,n)=>'/public/shreesadhna/'+((+n-1)%17+1)+'.webp') : src;
+    const replace=src=>typeof src==='string' ? src.replace(/\/public\/VastuChitra\/project-(\d+)\.webp/g,(_,n)=>'/public/Client/'+((+n-1)%17+1)+'.webp') : src;
     const result={...project,slides:(project.slides||[]).map(slide=>typeof slide==='string' ? replace(slide) : {...slide,src:replace(slide.src)}),brochurePages:project.brochurePages?.map(page=>({...page,src:replace(page.src)}))};
     const backgrounds={rera:2,ar:7,vr:12,'360':4,projection:15,brochures:1,site:8,people:13,tools:14,partners:17,green:9,mep:6,'balcony-simulator':17};
     if(backgrounds[key] && (result.featureImage || result.tile?.style==='gradient' || !result.slides.length)){
-      result.slides=[{src:'/public/shreesadhna/'+backgrounds[key]+'.webp',pos:'50% 50%'}];
+      result.slides=[{src:'/public/Client/'+backgrounds[key]+'.webp',pos:'50% 50%'}];
       result.tile={...result.tile,style:'image'};delete result.tile.color;
     }
     delete result.featureImage;
-    if(key==='renders' && result.slides.length===6 && result.slides.every(slide=>slide.src?.startsWith('/public/shreesadhna/')))result.slides=Array.from({length:17},(_,i)=>({src:'/public/shreesadhna/'+(i+1)+'.webp',pos:'50% 50%'}));
+    if(key==='renders' && result.slides.length===6 && result.slides.every(slide=>slide.src?.startsWith('/public/Client/')))result.slides=Array.from({length:17},(_,i)=>({src:'/public/Client/'+(i+1)+'.webp',pos:'50% 50%'}));
     return result;
   });
   window.VASTUCHITRA_CLIENT_ICON_TILES=projects=>projects.map(project=>{
@@ -141,14 +141,14 @@
     return {...project,tile:{...project.tile,style:'logo',color:colour,logoIcon:project.icon,logoSrc:null,showTitle:true,showCategory:false,showDescription:false}};
   });
   window.VASTUCHITRA_CLIENT_SUPPLIED_ART=projects=>projects.map(project=>{
-    const artwork={vr:'vr-headset.webp?v=2',rera:'maha rera.webp',people:'Team+forming.webp',partners:'brand-partners-card.webp'};
+    const artwork={vr:'vr-icon.webp',rera:'rera-icon.webp',people:'team-icon.webp',partners:'brand-partners-card.webp'};
     const image=artwork[project.id.replace('sadhna-','')];
-    return image ? {...project,tile:{...project.tile,style:'logo',color:'#ffffff',logoIcon:null,logoSrc:'/public/shreesadhna/'+image,showTitle:true,showCategory:false,showDescription:false}} : project;
+    return image ? {...project,tile:{...project.tile,style:'logo',color:'#ffffff',logoIcon:null,logoSrc:'/public/Client/'+image,showTitle:true,showCategory:false,showDescription:false}} : project;
   });
   window.VASTUCHITRA_CLIENT_WHITE_ICONS=projects=>projects.map(project=>{
     const icons={vr:['vr-icon.webp','#5737b0'],people:['team-icon.webp','#007e83'],partners:['brand-partners-card.webp','#623c78'],rera:['rera-icon.webp','#bd4a2c'],ar:['ar-icon.svg','#007e83'],'360':['360-icon.svg','#1466b8'],tools:['immersive-icon.svg','#3853a5'],site:['construction-icon.svg','#155c6e']};
     const artwork=icons[project.id.replace('sadhna-','')];
-    return artwork ? {...project,tile:{...project.tile,style:'logo',logoSrc:'/public/shreesadhna/'+artwork[0],logoIcon:null,color:artwork[1],iconArtwork:true,showTitle:true,showCategory:false,showDescription:false}} : project;
+    return artwork ? {...project,tile:{...project.tile,style:'logo',logoSrc:'/public/Client/'+artwork[0],logoIcon:null,color:artwork[1],iconArtwork:true,showTitle:true,showCategory:false,showDescription:false}} : project;
   });
   window.VASTUCHITRA_CLIENT=window.VASTUCHITRA_CLIENT_WHITE_ICONS(window.VASTUCHITRA_CLIENT_SUPPLIED_ART(window.VASTUCHITRA_CLIENT_ICON_TILES(window.VASTUCHITRA_CLIENT_ASSETS(window.VASTUCHITRA_CLIENT))));
 })();

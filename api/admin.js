@@ -1,6 +1,7 @@
 const crypto=require('node:crypto');
+const {migrate}=require('../js/asset-paths');
 const REPO='UmeAfk/VastuChitra',BRANCH='main',CONFIG='data/site-config.json';
-const allowedMedia=path=>/^public\/(shreesadhna|uploads|demo|temple|previews)\/[a-zA-Z0-9 _+().\/-]+\.(webp|png|jpe?g|gif|avif|svg|mp4|webm|pdf)$/i.test(path)&&!path.split('/').includes('..');
+const allowedMedia=path=>/^public\/(Client|Logo|Heritage|VastuChitra)\/[\p{L}\p{N} _+(),.\/-]+\.(webp|png|jpe?g|gif|avif|svg|mp4|webm|pdf)$/iu.test(path)&&!path.split('/').includes('..');
 const same=(a,b)=>{const x=Buffer.from(String(a)),y=Buffer.from(String(b));return x.length===y.length&&crypto.timingSafeEqual(x,y);};
 function session(password,secret,now=Date.now()){const value=String(now+8*60*60*1000);return value+'.'+crypto.createHmac('sha256',secret+password).update(value).digest('hex');}
 function authorized(cookie,password,secret,now=Date.now()){const value=String(cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('vastu_admin='))?.slice(12);if(!value)return false;const [expiry,signature]=value.split('.');return Number(expiry)>now&&same(signature,crypto.createHmac('sha256',secret+password).update(expiry).digest('hex'));}
@@ -21,9 +22,9 @@ async function handler(req,res){
    if(!same(body.password,password))return send(401,{error:'Incorrect Admin password.'});
    res.setHeader('Set-Cookie','vastu_admin='+session(password,token)+'; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=28800');return send(200,{success:true});
   }
-  if(action==='config'&&req.method==='GET'){const file=await read(CONFIG);return send(200,{enabled:true,revision:file?.sha||null,config:file?JSON.parse(Buffer.from(file.content,'base64').toString('utf8')):null});}
+  if(action==='config'&&req.method==='GET'){const file=await read(CONFIG);return send(200,{enabled:true,revision:file?.sha||null,config:file?migrate(JSON.parse(Buffer.from(file.content,'base64').toString('utf8'))):null});}
   if(action==='media'&&req.method==='GET'){
-   const path=url.searchParams.get('path')||'';if(!allowedMedia(path))return send(400,{error:'Invalid media path'});const file=await read(path);if(!file)return send(404,{error:'Media not found'});
+   const path=migrate(url.searchParams.get('path')||'');if(!allowedMedia(path))return send(400,{error:'Invalid media path'});const file=await read(path);if(!file)return send(404,{error:'Media not found'});
    const types={webp:'image/webp',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',avif:'image/avif',svg:'image/svg+xml',pdf:'application/pdf',mp4:'video/mp4',webm:'video/webm'};
    res.setHeader('Content-Type',types[path.split('.').pop().toLowerCase()]);res.setHeader('Cache-Control','public, max-age=60');let bytes;
    if(file.content)bytes=Buffer.from(file.content,'base64');
@@ -31,7 +32,7 @@ async function handler(req,res){
    return res.status(200).send(bytes);
   }
   if(action==='assets'&&req.method==='GET'){
-   const tree=await github('git/trees/'+BRANCH+'?recursive=1');const assets=tree.tree.filter(item=>item.type==='blob'&&allowedMedia(item.path)).map(item=>({name:item.path.split('/').pop(),relativePath:item.path,kind:'file',path:item.path.startsWith('public/uploads/')?'/api/admin?action=media&path='+encodeURIComponent(item.path):'/'+item.path,mediaType:/\.(mp4|webm)$/i.test(item.path)?'video':/\.pdf$/i.test(item.path)?'pdf':'image',sizeBytes:item.size}));
+   const tree=await github('git/trees/'+BRANCH+'?recursive=1');const assets=tree.tree.filter(item=>item.type==='blob'&&allowedMedia(item.path)).map(item=>({name:item.path.split('/').pop(),relativePath:item.path,kind:'file',path:item.path.includes('/uploads/')?'/api/admin?action=media&path='+encodeURIComponent(item.path):'/'+item.path,mediaType:/\.(mp4|webm)$/i.test(item.path)?'video':/\.pdf$/i.test(item.path)?'pdf':'image',sizeBytes:item.size}));
    const folders=new Set();assets.forEach(asset=>{const parts=asset.relativePath.split('/');parts.pop();while(parts.length){folders.add(parts.join('/'));parts.pop();}});
    return send(200,{assets:[...[...folders].map(path=>({name:path.split('/').pop(),relativePath:path,path,kind:'folder'})),...assets]});
   }
@@ -39,7 +40,7 @@ async function handler(req,res){
   if(req.headers.origin&&req.headers.origin!==new URL('https://'+req.headers.host).origin)return send(403,{error:'Invalid request origin.'});
   if(req.method!=='POST')return send(405,{error:'Method not allowed'});
   if(action==='config'){
-   const config=body.config;if(!config||!config.settings||!['projects','heritageProjects','personalProjects'].every(key=>Array.isArray(config[key])))return send(400,{error:'Invalid configuration'});
+   const config=body.config&&migrate(body.config);if(!config||!config.settings||!['projects','heritageProjects','personalProjects'].every(key=>Array.isArray(config[key])))return send(400,{error:'Invalid configuration'});
    if(JSON.stringify(config).length>1500000)return send(413,{error:'Configuration is too large'});
    const existing=await read(CONFIG);if((existing?.sha||null)!==(body.revision||null))return send(409,{error:'Another Admin saved changes. Refresh before saving to avoid overwriting them.'});
    const stored={settings:config.settings,projects:config.projects,heritageProjects:config.heritageProjects,personalProjects:config.personalProjects};
@@ -47,7 +48,7 @@ async function handler(req,res){
    return send(200,{success:true,personalSaved:true,heritageSaved:true,revision:result.content.sha});
   }
   if(action==='upload'){
-   const name=String(body.name||'').replace(/[^a-zA-Z0-9_.-]/g,'-');const path='public/uploads/'+Date.now()+'-'+crypto.randomBytes(3).toString('hex')+'-'+name;
+   const name=String(body.name||'').replace(/[^a-zA-Z0-9_.-]/g,'-');const folder={personal:'Client',commercial:'VastuChitra',heritage:'Heritage'}[body.collection]||'Client';const path='public/'+folder+'/uploads/'+Date.now()+'-'+crypto.randomBytes(3).toString('hex')+'-'+name;
    if(!allowedMedia(path)||!body.content||!/^[a-zA-Z0-9+/]+={0,2}$/.test(body.content))return send(400,{error:'Unsupported media file'});
    const data=Buffer.from(body.content,'base64');if(data.length>3000000)return send(413,{error:'Hosted uploads must be under 3 MB. Compress this file or add it through GitHub.'});
    await save(path,data,'Upload media from Admin');return send(200,{path:'/api/admin?action=media&path='+encodeURIComponent(path)});

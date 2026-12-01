@@ -1,5 +1,5 @@
 (() => {
-  const photo = (name, pos = '50% 50%') => ({ src: '/public/temple/' + encodeURIComponent(name + '.jpg'), pos });
+  const photo = (name, pos = '50% 50%') => ({ src: '/public/Heritage/' + encodeURIComponent(name + '.jpg'), pos });
   const story = (id, title, location, type, size, photos, desc, detail, source) => ({
     id: 'heritage-' + id, title, cat: location + ' · ' + type, sub: detail,
     size, slides: photos, desc, specs: [['Location', location], ['Collection', type], ['Look for', detail]],

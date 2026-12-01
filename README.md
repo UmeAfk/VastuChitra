@@ -99,8 +99,11 @@ vastuchitra/
 ├── start-kiosk.bat            # Batch script: starts server and opens fullscreen kiosk
 ├── assets/                    # Default local media library folder
 │   └── .gitkeep               # Preserves directory in git while media is ignored
-├── public/                    # Static branding artwork
-│   └── logo-ui.png            # Optimized UI logo asset
+├── public/                    # Organized media library
+│   ├── Client/                # Client renders, icons, video and uploads
+│   ├── Logo/                  # Studio, client and IPDS logos
+│   ├── Heritage/              # Temple and place photography + previews
+│   └── VastuChitra/           # Studio showcase images + previews
 ├── css/
 │   ├── styles.css             # Launcher presentation styles & animation system
 │   └── admin.css              # Admin Studio styling & layout controls
