@@ -28,7 +28,7 @@ const CFG = Object.assign({
 }, window.VASTU_SETTINGS.resolve(CONFIG.settings));
 const PERSONAL = CFG.presentationMode === 'heritage' && Array.isArray(window.VASTUCHITRA_HERITAGE);
 const CLIENT = CFG.presentationMode === 'personal';
-const PROJECTS = PERSONAL ? (Array.isArray(CONFIG.heritageProjects) ? CONFIG.heritageProjects : window.VASTUCHITRA_HERITAGE) : CFG.presentationMode === 'personal' ? CONFIG.personalProjects || [] : CONFIG.projects || [];
+const PROJECTS = (PERSONAL ? (Array.isArray(CONFIG.heritageProjects) ? CONFIG.heritageProjects : window.VASTUCHITRA_HERITAGE) : CFG.presentationMode === 'personal' ? CONFIG.personalProjects || [] : CONFIG.projects || []).filter(project=>project.hidden!==true);
 if (!PERSONAL && !CLIENT){
   document.body.classList.add('meeting-preview');
 }

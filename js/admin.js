@@ -459,6 +459,8 @@
       item.setAttribute('aria-label',p.title);
       item.setAttribute('aria-selected',String(state.selectedProjects.has(p.id)));
       item.classList.toggle('project-selected',state.selectedProjects.has(p.id));
+      item.classList.toggle('project-hidden',p.hidden===true);
+      if(p.hidden)item.setAttribute('aria-label',p.title+' (hidden)');
 
       item.innerHTML = `
         <div class="project-art">
@@ -468,6 +470,7 @@
       `;
 
       renderProjectArtwork(item.querySelector('.project-art'),p);
+      if(p.hidden){const badge=document.createElement('span');badge.className='project-hidden-badge';badge.textContent='Hidden';item.querySelector('.project-art').appendChild(badge);}
 
       // Event listeners
       function select(event){
@@ -478,7 +481,8 @@
         updateProjectSelection();
       }
       item.addEventListener('click',select);
-      item.addEventListener('dblclick',()=>openEditor(p));
+      item.addEventListener('dblclick',event=>{if(!event.shiftKey&&!event.ctrlKey&&!event.metaKey)openEditor(p);});
+      item.addEventListener('pointerdown',event=>{if(event.shiftKey||event.ctrlKey||event.metaKey)event.preventDefault();});
       item.addEventListener('contextmenu',event=>{event.preventDefault();openProjectMenu(p,item,event.clientX,event.clientY);});
       item.addEventListener('keydown',event=>{if(event.key==='ContextMenu'||event.shiftKey&&event.key==='F10'){event.preventDefault();const rect=item.getBoundingClientRect();openProjectMenu(p,item,rect.left+20,rect.top+20);}});
       let holdTimer;item.addEventListener('pointerdown',event=>{if(event.pointerType==='touch'){holdTimer=setTimeout(()=>openProjectMenu(p,item,event.clientX,event.clientY),550);}});
@@ -501,12 +505,19 @@
     if(await autoSave(true))state.selectedProjects=new Set(copies.map(copy=>copy.id));else state.projects=before;
     renderProjectsList();updateMetrics();updateBadges();
   }
+  async function setProjectsHidden(projects,hidden){
+    const previous=state.projects,ids=new Set(projects.map(project=>project.id));
+    state.projects=state.projects.map(project=>ids.has(project.id)?{...project,hidden}:project);
+    if(!await autoSave(true))state.projects=previous;
+    renderProjectsList();updateMetrics();updateBadges();
+  }
   function openProjectMenu(project,item,x,y){
     closeProjectMenu();projectMenuReturn=item;const menu=document.createElement('div');projectMenu=menu;menu.className='project-context-menu';menu.setAttribute('role','menu');menu.setAttribute('aria-label','Card actions');
     const selected=state.selectedProjects.has(project.id),group=selected?state.projects.filter(p=>state.selectedProjects.has(p.id)):[project];
     const entries=[['Edit card',()=>openEditor(project)],
       [selected?'Deselect card':'Select card',()=>{if(selected)state.selectedProjects.delete(project.id);else state.selectedProjects.add(project.id);state.projectSelectionAnchor=project.id;updateProjectSelection();}],
       ['Duplicate'+(group.length>1?' '+group.length+' cards':' card'),()=>duplicateProjects(group)],
+      [(group.every(card=>card.hidden)?'Show':'Hide')+(group.length>1?' '+group.length+' cards':' card'),()=>setProjectsHidden(group,!group.every(card=>card.hidden))],
       ['Delete'+(group.length>1?' '+group.length+' cards':' card'),()=>group.length>1?deleteSelectedProjects():deleteProject(project),'danger'],
       ['Select all visible',()=>{document.querySelectorAll('#projectsList .big-card-item').forEach(card=>state.selectedProjects.add(card.dataset.id));updateProjectSelection();}],
       ['Deselect all',()=>{state.selectedProjects.clear();updateProjectSelection();}]];
@@ -2120,6 +2131,14 @@
   }
   function setupEvents(){
     setupSimpleEditor();
+    document.addEventListener('keydown',event=>{
+      if(event.target.closest('input,textarea,select,[contenteditable=true]')||document.querySelector('.modal-overlay.open')||document.activeElement?.closest('.project-context-menu'))return;
+      if(!$('tab-projects').classList.contains('active'))return;
+      if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='a'){event.preventDefault();document.querySelectorAll('#projectsList .big-card-item').forEach(card=>state.selectedProjects.add(card.dataset.id));updateProjectSelection();}
+      if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='d'&&state.selectedProjects.size){event.preventDefault();duplicateProjects(state.projects.filter(card=>state.selectedProjects.has(card.id)));}
+      if(event.key==='Escape'){state.selectedProjects.clear();updateProjectSelection();}
+      if((event.key==='Delete'||event.key==='Backspace')&&state.selectedProjects.size){event.preventDefault();deleteSelectedProjects();}
+    });
     document.addEventListener('pointerdown',event=>{if(projectMenu&&!projectMenu.contains(event.target))closeProjectMenu();});
     window.addEventListener('resize',()=>closeProjectMenu());
     document.addEventListener('scroll',()=>closeProjectMenu(),{capture:true,passive:true});

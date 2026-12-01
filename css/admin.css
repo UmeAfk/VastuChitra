@@ -2027,3 +2027,6 @@ body.auth-pending .admin-lock{transition:none!important;}
 @keyframes projectMenuIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.project-context-menu{animation:none;}}
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;}
+
+#projectsList .big-card-item{user-select:none;-webkit-user-select:none;}
+.project-hidden .project-art{filter:saturate(.35);opacity:.65;}.project-hidden-badge{position:absolute;z-index:3;top:12px;right:12px;padding:5px 9px;border:1px solid #ffffff33;border-radius:7px;background:#0b141de6;color:#fff;font-size:11px;letter-spacing:.02em;}
