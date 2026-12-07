@@ -2314,7 +2314,8 @@
         "logoSrc": "/public/Client/brand-partners-card.webp",
         "logoIcon": null,
         "color": "#623c78",
-        "iconArtwork": true
+        "iconArtwork": true,
+        "editorType": "logo"
       },
       "desc": "Materials, finishes and building services.",
       "canvasPosition": {
@@ -2323,23 +2324,23 @@
       },
       "specs": [
         [
-          "Plumbing & bath fittings",
+          "Plumbing & Sanitaryware",
           "Jaquar"
         ],
         [
-          "Wires & cables",
+          "Electrical Wires & Cables",
           "Finolex"
         ],
         [
-          "Paints",
+          "Paints & Coatings",
           "Asian Paints · Berger"
         ],
         [
-          "Cement",
+          "Cement & Concrete",
           "UltraTech"
         ],
         [
-          "Steel",
+          "Structural Steel",
           "Tata"
         ]
       ]
