@@ -159,7 +159,7 @@ test('merged studio catalogue restores accents once and preserves edited cards',
   for(const id of ['meeting-brand','meeting-cube','meeting-palette','meeting-leaf','meeting-plan','meeting-blue'])assert.equal(config.projects.filter(project=>project.id===id).length,1);
   assert.equal(config.settings.commercialAccentsVersion,1);
 });
-test('client feature icons and passive IPDS identity use monochrome artwork',()=>{
+test('client feature icons and linked IPDS identity use monochrome artwork',()=>{
   const {config}=load('',undefined,'example.com','https:');
   for(const id of ['ar','360','tools','site']){
     const project=config.personalProjects.find(project=>project.id==='sadhna-'+id);
@@ -167,7 +167,7 @@ test('client feature icons and passive IPDS identity use monochrome artwork',()=
     assert.match(project.tile.logoSrc,/\.svg$/);
   }
   const ipds=config.personalProjects.find(project=>project.id==='sadhna-ipds');
-  assert.equal(ipds.tile.color,'#007e83');assert.equal(ipds.tile.logoSrc,'/public/Logo/ipds-white.webp');assert.equal(ipds.action.type,'none');
+  assert.equal(ipds.tile.color,'#007e83');assert.equal(ipds.tile.logoSrc,'/public/Logo/ipds-white.webp');assert.equal(ipds.action.type,'url');assert.equal(ipds.action.url,'https://ipdss.vercel.app/');
 });
 
 
