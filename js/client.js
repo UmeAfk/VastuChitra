@@ -320,4 +320,6 @@
     return project;
   });
   window.VASTUCHITRA_CLIENT=window.VASTUCHITRA_CLIENT_DESTINATIONS(window.VASTUCHITRA_CLIENT);
+  window.VASTUCHITRA_CLIENT_NEWSLETTER=projects=>projects.map(project=>project.id==='sadhna-ochre'?{...project,title:'Newsletter',cat:'Studio updates',sub:'News from Shree Sadhna',clientKind:'newsletter',icon:'blueprint',tile:{...project.tile,style:'logo',logoIcon:'blueprint',logoSrc:null,showTitle:true,showCategory:false,showDescription:false},action:{type:'detail'},desc:'Project news and updates from Shree Sadhna.',slides:[],specs:[]}:project);
+  window.VASTUCHITRA_CLIENT=window.VASTUCHITRA_CLIENT_NEWSLETTER(window.VASTUCHITRA_CLIENT);
 })();

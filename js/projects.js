@@ -200,7 +200,8 @@ window.VASTUCHITRA = {
     "clientWhiteIconsVersion": 1,
     "clientIpdsTileVersion": 1,
     "clientLayoutRevision": "approved-2026-12-07",
-    "clientDestinationsVersion": 1
+    "clientDestinationsVersion": 1,
+    "clientNewsletterVersion": 1
   },
   "projects": [
     {
@@ -2579,34 +2580,38 @@ window.VASTUCHITRA = {
     },
     {
       "id": "sadhna-ochre",
-      "title": "Colour study",
-      "cat": "Palette",
-      "sub": "",
+      "title": "Newsletter",
+      "cat": "Studio updates",
+      "sub": "News from Shree Sadhna",
       "size": [
         1,
         1
       ],
-      "clientKind": "colour",
-      "icon": "frames",
+      "clientKind": "newsletter",
+      "icon": "blueprint",
       "accent": "gold",
       "fx": "fade",
       "interval": 6500,
       "slides": [],
       "action": {
-        "type": "none"
+        "type": "detail"
       },
       "tile": {
-        "style": "gradient",
+        "style": "logo",
         "color": "#c3a471",
         "frame": false,
-        "showTitle": false,
+        "showTitle": true,
         "showCategory": false,
-        "showDescription": false
+        "showDescription": false,
+        "logoIcon": "blueprint",
+        "logoSrc": null
       },
       "canvasPosition": {
         "col": 3,
         "row": 6
-      }
+      },
+      "desc": "Project news and updates from Shree Sadhna.",
+      "specs": []
     },
     {
       "id": "sadhna-site",
