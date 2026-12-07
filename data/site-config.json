@@ -2238,7 +2238,7 @@
       ],
       "clientKind": "design-intent",
       "icon": "blueprint",
-      "accent": "gold",
+      "accent": "cobalt",
       "fx": "fade",
       "interval": 6500,
       "slides": [
@@ -2280,7 +2280,8 @@
         "showTitle": true,
         "showCategory": true,
         "showDescription": true,
-        "logoSrc": ""
+        "logoSrc": "",
+        "editorType": "image"
       }
     },
     {
