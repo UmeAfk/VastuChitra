@@ -198,10 +198,12 @@
     "clientReraDocumentVersion": 1,
     "clientOverviewImageVersion": 1,
     "clientVrImageVersion": 1,
-    "clientWhiteIconsVersion": 1,
+    "clientWhiteIconsVersion": 2,
     "clientIpdsTileVersion": 1,
     "clientLayoutRevision": "approved-2026-12-07",
-    "clientDestinationsVersion": 1
+    "clientDestinationsVersion": 1,
+    "clientPartnersArtworkVersion": 1,
+    "commercialAccentsVersion": 1
   },
   "projects": [
     {
@@ -269,6 +271,39 @@
           "Touch, swipe, explore"
         ]
       ]
+    },
+    {
+      "id": "meeting-brand",
+      "title": "VastuChitra",
+      "cat": "Our studio",
+      "sub": "Ideas. Images. Experiences.",
+      "size": [
+        1,
+        1
+      ],
+      "slides": [
+        {
+          "src": "/public/Logo/studio-logo.png"
+        }
+      ],
+      "icon": "cube",
+      "accent": "cyan",
+      "fx": "push",
+      "interval": 4600,
+      "action": {
+        "type": "detail"
+      },
+      "tile": {
+        "style": "logo",
+        "color": "#007C91",
+        "logoIcon": null,
+        "showTitle": false,
+        "showCategory": false,
+        "showDescription": false,
+        "frame": false,
+        "logoSrc": "public/Logo/studio-logo.png"
+      },
+      "desc": "A living canvas for the work, people, and ideas behind our studio."
     },
     {
       "id": "meeting-residences",
@@ -344,6 +379,38 @@
       ]
     },
     {
+      "id": "meeting-cube",
+      "title": "Spatial experiences",
+      "cat": "Studio mark",
+      "sub": "",
+      "size": [
+        1,
+        1
+      ],
+      "slides": [
+        {
+          "src": "/public/Logo/studio-logo.png"
+        }
+      ],
+      "icon": "frames",
+      "accent": "cyan",
+      "fx": "push",
+      "interval": 4600,
+      "action": {
+        "type": "detail"
+      },
+      "tile": {
+        "style": "logo",
+        "color": "#643DB2",
+        "logoIcon": "cube",
+        "showTitle": false,
+        "showCategory": false,
+        "showDescription": false,
+        "frame": false
+      },
+      "desc": "Ideas become spaces. Explore our studio’s architectural visualization and interactive experiences."
+    },
+    {
       "id": "meeting-journal",
       "title": "Inside the studio",
       "cat": "Studio journal · Preview",
@@ -411,6 +478,37 @@
       "action": {
         "type": "detail"
       }
+    },
+    {
+      "id": "meeting-palette",
+      "title": "Studio ochre",
+      "cat": "Studio palette",
+      "sub": "",
+      "size": [
+        1,
+        1
+      ],
+      "slides": [
+        {
+          "src": "/public/Logo/studio-logo.png"
+        }
+      ],
+      "icon": "frames",
+      "accent": "cyan",
+      "fx": "push",
+      "interval": 4600,
+      "action": {
+        "type": "detail"
+      },
+      "tile": {
+        "style": "gradient",
+        "color": "#D49B32",
+        "showTitle": false,
+        "showCategory": false,
+        "showDescription": false,
+        "frame": false
+      },
+      "desc": "A simple block of studio colour. A moment of breathing room between the images."
     },
     {
       "id": "meeting-process",
@@ -551,6 +649,70 @@
       "desc": "Explore the details, proportions, and perspectives that shape an architectural story."
     },
     {
+      "id": "meeting-leaf",
+      "title": "Room to grow",
+      "cat": "Studio mark",
+      "sub": "",
+      "size": [
+        1,
+        1
+      ],
+      "slides": [
+        {
+          "src": "/public/Logo/studio-logo.png"
+        }
+      ],
+      "icon": "frames",
+      "accent": "cyan",
+      "fx": "push",
+      "interval": 4600,
+      "action": {
+        "type": "detail"
+      },
+      "tile": {
+        "style": "logo",
+        "color": "#007F6A",
+        "logoIcon": "garden",
+        "showTitle": false,
+        "showCategory": false,
+        "showDescription": false,
+        "frame": false
+      },
+      "desc": "Architecture and landscape, considered together."
+    },
+    {
+      "id": "meeting-plan",
+      "title": "Drawn to possibility",
+      "cat": "Studio mark",
+      "sub": "",
+      "size": [
+        1,
+        1
+      ],
+      "slides": [
+        {
+          "src": "/public/Logo/studio-logo.png"
+        }
+      ],
+      "icon": "frames",
+      "accent": "cyan",
+      "fx": "push",
+      "interval": 4600,
+      "action": {
+        "type": "detail"
+      },
+      "tile": {
+        "style": "logo",
+        "color": "#D15B2D",
+        "logoIcon": "blueprint",
+        "showTitle": false,
+        "showCategory": false,
+        "showDescription": false,
+        "frame": false
+      },
+      "desc": "Every experience starts with an idea. A drawing, a conversation, a new point of view."
+    },
+    {
       "id": "meeting-community",
       "title": "Made for everyday life.",
       "cat": "Shared spaces",
@@ -613,6 +775,37 @@
         "type": "detail"
       },
       "desc": "A change of scale: explore the relationship between buildings, streets, and the city around them."
+    },
+    {
+      "id": "meeting-blue",
+      "title": "Studio blue",
+      "cat": "Studio palette",
+      "sub": "",
+      "size": [
+        1,
+        1
+      ],
+      "slides": [
+        {
+          "src": "/public/Logo/studio-logo.png"
+        }
+      ],
+      "icon": "frames",
+      "accent": "cyan",
+      "fx": "push",
+      "interval": 4600,
+      "action": {
+        "type": "detail"
+      },
+      "tile": {
+        "style": "gradient",
+        "color": "#2166C1",
+        "showTitle": false,
+        "showCategory": false,
+        "showDescription": false,
+        "frame": false
+      },
+      "desc": "A clear blue accent from the showcase palette."
     },
     {
       "id": "meeting-interior",
@@ -1755,9 +1948,10 @@
         "showTitle": true,
         "showCategory": false,
         "showDescription": false,
-        "logoSrc": null,
+        "logoSrc": "/public/Client/immersive-icon.svg",
         "color": "#3853a5",
-        "logoIcon": "cube"
+        "logoIcon": null,
+        "iconArtwork": true
       },
       "desc": "A place to credit the production software and tools actually used on this project. Add confirmed software names and their role in the specifications.",
       "canvasPosition": {
@@ -1888,7 +2082,7 @@
         }
       ],
       "action": {
-        "type": "exe"
+        "type": "none"
       },
       "tile": {
         "style": "logo",
@@ -1897,8 +2091,9 @@
         "showTitle": false,
         "showCategory": false,
         "showDescription": false,
-        "logoSrc": "/api/admin?action=media&path=public%2FClient%2Fuploads%2F1795780571620-a50bfc-dlogo-copy.webp",
-        "color": "#008080"
+        "logoSrc": "/public/Logo/ipds-white.webp",
+        "color": "#007e83",
+        "iconArtwork": true
       },
       "previousSize": [
         1,
@@ -1996,7 +2191,7 @@
     },
     {
       "id": "sadhna-sage",
-      "title": "Floor plan",
+      "title": "Interactive Floor plan",
       "cat": "Floor plan",
       "sub": "Explore the floor plans",
       "size": [
@@ -2015,13 +2210,15 @@
       },
       "tile": {
         "style": "logo",
-        "color": "#899777",
+        "gradient": "ember",
         "frame": false,
         "showTitle": true,
         "showCategory": false,
         "showDescription": false,
+        "logoSrc": null,
+        "color": "#899777",
         "logoIcon": "blueprint",
-        "logoSrc": null
+        "editorType": "logo"
       },
       "canvasPosition": {
         "col": 3,
@@ -2108,14 +2305,16 @@
         "type": "detail"
       },
       "tile": {
-        "style": "image",
+        "style": "logo",
         "gradient": "ember",
         "frame": false,
         "showTitle": true,
         "showCategory": false,
         "showDescription": false,
         "logoSrc": "/public/Client/brand-partners-card.webp",
-        "logoIcon": null
+        "logoIcon": null,
+        "color": "#623c78",
+        "iconArtwork": true
       },
       "desc": "Materials, finishes and building services.",
       "canvasPosition": {
@@ -2172,11 +2371,12 @@
         "style": "logo",
         "frame": false,
         "color": "#007e83",
-        "logoIcon": "ar",
-        "logoSrc": null,
+        "logoIcon": null,
+        "logoSrc": "/public/Client/ar-icon.svg",
         "showTitle": true,
         "showCategory": false,
-        "showDescription": false
+        "showDescription": false,
+        "iconArtwork": true
       },
       "desc": "A dedicated entry to the project’s augmented reality model. Add the hosted AR experience URL in this card’s Action settings.",
       "canvasPosition": {
@@ -2212,11 +2412,12 @@
         "style": "logo",
         "frame": false,
         "color": "#1466b8",
-        "logoIcon": "orbit",
-        "logoSrc": null,
+        "logoIcon": null,
+        "logoSrc": "/public/Client/360-icon.svg",
         "showTitle": true,
         "showCategory": false,
-        "showDescription": false
+        "showDescription": false,
+        "iconArtwork": true
       },
       "desc": "An interactive tour of the project. Connect the published 360° walkthrough through this card’s URL action.",
       "canvasPosition": {
@@ -2639,9 +2840,10 @@
         "showTitle": true,
         "showCategory": false,
         "showDescription": false,
-        "logoSrc": null,
+        "logoSrc": "/public/Client/construction-icon.svg",
         "color": "#155c6e",
-        "logoIcon": "projector"
+        "logoIcon": null,
+        "iconArtwork": true
       },
       "desc": "The live site camera has not been connected. Add an authorized, embeddable camera URL in this card’s Action settings. This preview does not display a live feed.",
       "specs": [
