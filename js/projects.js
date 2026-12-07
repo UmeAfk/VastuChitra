@@ -201,7 +201,8 @@ window.VASTUCHITRA = {
     "clientIpdsTileVersion": 1,
     "clientLayoutRevision": "approved-2026-12-07",
     "clientDestinationsVersion": 1,
-    "clientNewsletterVersion": 1
+    "clientNewsletterVersion": 1,
+    "clientConfiguratorVersion": 1
   },
   "projects": [
     {
@@ -2213,8 +2214,8 @@ window.VASTUCHITRA = {
         "style": "logo",
         "frame": false,
         "color": "#1466b8",
-        "logoIcon": "orbit",
-        "logoSrc": null,
+        "logoIcon": null,
+        "logoSrc": "/public/Client/vr-icon.webp",
         "showTitle": true,
         "showCategory": false,
         "showDescription": false
@@ -2227,7 +2228,7 @@ window.VASTUCHITRA = {
     },
     {
       "id": "sadhna-vr",
-      "title": "Virtual reality",
+      "title": "Immersive configurator",
       "cat": "05 / Virtual reality",
       "sub": "Virtual reality · Not connected",
       "size": [

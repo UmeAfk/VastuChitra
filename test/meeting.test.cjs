@@ -164,7 +164,7 @@ test('client feature icons and linked IPDS identity use monochrome artwork',()=>
   for(const id of ['ar','360','tools','site']){
     const project=config.personalProjects.find(project=>project.id==='sadhna-'+id);
     assert.equal(project.tile.iconArtwork,true);
-    assert.match(project.tile.logoSrc,/\.svg$/);
+    assert.match(project.tile.logoSrc,id==='360'?/vr-icon\.webp$/:/\.svg$/);
   }
   const ipds=config.personalProjects.find(project=>project.id==='sadhna-ipds');
   assert.equal(ipds.tile.color,'#007e83');assert.equal(ipds.tile.logoSrc,'/public/Logo/ipds-white.webp');assert.equal(ipds.action.type,'url');assert.equal(ipds.action.url,'https://ipdss.vercel.app/');
@@ -187,3 +187,4 @@ test('Client destinations and partner credits survive normalization',()=>{
  assert.equal(config.personalProjects.find(p=>p.id==='sadhna-360').action.url,'https://tour.panoee.net/6a0d8aa91700bd36075d6598');
  assert.equal(config.personalProjects.find(p=>p.id==='sadhna-partners').specs.length,5);
 });
+

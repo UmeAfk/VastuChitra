@@ -323,4 +323,6 @@
   window.VASTUCHITRA_CLIENT_NEWSLETTER=projects=>projects.map(project=>project.id==='sadhna-ochre'?{...project,title:'Newsletter',cat:'Studio updates',sub:'News from Shree Sadhna',clientKind:'newsletter',icon:'blueprint',tile:{...project.tile,style:'logo',logoIcon:'blueprint',logoSrc:null,showTitle:true,showCategory:false,showDescription:false},action:{type:'detail'},desc:'Project news and updates from Shree Sadhna.',slides:[],specs:[]}:project);
   window.VASTUCHITRA_CLIENT=window.VASTUCHITRA_CLIENT_NEWSLETTER(window.VASTUCHITRA_CLIENT);
   window.VASTUCHITRA_CLIENT=window.VASTUCHITRA_CLIENT.map(project=>project.id==='sadhna-ipds'?{...project,action:{type:'url',url:'https://ipdss.vercel.app/'}}:project);
+  window.VASTUCHITRA_CLIENT_CONFIGURATOR=projects=>projects.map(project=>project.id==='sadhna-360'?{...project,tile:{...project.tile,logoSrc:'/public/Client/vr-icon.webp',logoIcon:null}}:project.id==='sadhna-vr'&&['Virtual reality','Immersive configurator'].includes(project.title)?{...project,title:'Immersive configurator'}:project);
+  window.VASTUCHITRA_CLIENT=window.VASTUCHITRA_CLIENT_CONFIGURATOR(window.VASTUCHITRA_CLIENT);
 })();
