@@ -313,5 +313,11 @@
     return artwork ? {...project,tile:{...project.tile,style:'logo',logoSrc:'/public/Client/'+artwork[0],logoIcon:null,color:artwork[1],iconArtwork:true,showTitle:true,showCategory:false,showDescription:false}} : project;
   });
   window.VASTUCHITRA_CLIENT=window.VASTUCHITRA_CLIENT_WHITE_ICONS(window.VASTUCHITRA_CLIENT_SUPPLIED_ART(window.VASTUCHITRA_CLIENT_ICON_TILES(window.VASTUCHITRA_CLIENT_ASSETS(window.VASTUCHITRA_CLIENT))));
+  window.VASTUCHITRA_CLIENT_DESTINATIONS=projects=>projects.map(project=>{
+    if(project.id==='sadhna-sage')return {...project,title:'Floor plan',cat:'Floor plan',sub:'Explore the floor plans',clientKind:'floor-plan',icon:'blueprint',tile:{...project.tile,style:'logo',logoIcon:'blueprint',logoSrc:null,showTitle:true,showCategory:false,showDescription:false},action:{type:'url',url:'https://yetbuilt.vercel.app/'}};
+    if(project.id==='sadhna-360')return {...project,action:{type:'url',url:'https://tour.panoee.net/6a0d8aa91700bd36075d6598'}};
+    if(project.id==='sadhna-partners')return {...project,desc:'Materials, finishes and building services.',specs:[['Plumbing & bath fittings','Jaquar'],['Wires & cables','Finolex'],['Paints','Asian Paints · Berger'],['Cement','UltraTech'],['Steel','Tata']]};
+    return project;
+  });
+  window.VASTUCHITRA_CLIENT=window.VASTUCHITRA_CLIENT_DESTINATIONS(window.VASTUCHITRA_CLIENT);
 })();
-

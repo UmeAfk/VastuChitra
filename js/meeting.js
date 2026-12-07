@@ -203,6 +203,10 @@
       clientProjects.sort((a,b)=>(order.includes(a.id)?order.indexOf(a.id):order.length)-(order.includes(b.id)?order.indexOf(b.id):order.length));
       settings.clientLayoutRevision=window.VASTUCHITRA_CLIENT_LAYOUT_REVISION;
     }
+    if(settings.clientDestinationsVersion!==1 && window.VASTUCHITRA_CLIENT_DESTINATIONS){
+      clientProjects=window.VASTUCHITRA_CLIENT_DESTINATIONS(clientProjects);
+      settings.clientDestinationsVersion=1;
+    }
     return { ...config, settings, personalProjects:window.VASTUCHITRA_CLIENT_ASSETS ? window.VASTUCHITRA_CLIENT_ASSETS(clientProjects) : clientProjects };
   }
   window.VASTUCHITRA_COMMERCIAL = (config, offline = false) => {

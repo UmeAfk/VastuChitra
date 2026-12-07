@@ -177,3 +177,13 @@ test('published Client wall matches the approved offline composition',()=>{
   assert.equal(shared.settings.clientLayoutRevision,'approved-2026-12-07');
   assert.deepEqual(JSON.parse(JSON.stringify(config.personalProjects.map(p=>[p.id,Array.from(p.size),{...p.canvasPosition}]))),shared.personalProjects.map(p=>[p.id,p.size,p.canvasPosition]));
 });
+
+
+test('Client destinations and partner credits survive normalization',()=>{
+ const {config}=load('',undefined,'showcase.example.com','https:');
+ const floor=config.personalProjects.find(p=>p.id==='sadhna-sage');
+ assert.equal(floor.title,'Floor plan');assert.equal(floor.tile.showTitle,true);
+ assert.equal(floor.action.url,'https://yetbuilt.vercel.app/');
+ assert.equal(config.personalProjects.find(p=>p.id==='sadhna-360').action.url,'https://tour.panoee.net/6a0d8aa91700bd36075d6598');
+ assert.equal(config.personalProjects.find(p=>p.id==='sadhna-partners').specs.length,5);
+});

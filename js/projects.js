@@ -199,7 +199,8 @@ window.VASTUCHITRA = {
     "clientVrImageVersion": 1,
     "clientWhiteIconsVersion": 1,
     "clientIpdsTileVersion": 1,
-    "clientLayoutRevision": "approved-2026-12-07"
+    "clientLayoutRevision": "approved-2026-12-07",
+    "clientDestinationsVersion": 1
   },
   "projects": [
     {
@@ -1994,29 +1995,32 @@ window.VASTUCHITRA = {
     },
     {
       "id": "sadhna-sage",
-      "title": "Colour study",
-      "cat": "Palette",
-      "sub": "",
+      "title": "Floor plan",
+      "cat": "Floor plan",
+      "sub": "Explore the floor plans",
       "size": [
         1,
         1
       ],
-      "clientKind": "colour",
-      "icon": "frames",
+      "clientKind": "floor-plan",
+      "icon": "blueprint",
       "accent": "gold",
       "fx": "fade",
       "interval": 6500,
       "slides": [],
       "action": {
-        "type": "none"
+        "type": "url",
+        "url": "https://yetbuilt.vercel.app/"
       },
       "tile": {
-        "style": "gradient",
+        "style": "logo",
         "color": "#899777",
         "frame": false,
-        "showTitle": false,
+        "showTitle": true,
         "showCategory": false,
-        "showDescription": false
+        "showDescription": false,
+        "logoIcon": "blueprint",
+        "logoSrc": null
       },
       "canvasPosition": {
         "col": 3,
@@ -2112,11 +2116,33 @@ window.VASTUCHITRA = {
         "logoSrc": "/public/Client/brand-partners-card.webp",
         "logoIcon": null
       },
-      "desc": "Credits for the brands and partners associated with Shree Sadhna. Add confirmed names, logos and links once supplied.",
+      "desc": "Materials, finishes and building services.",
       "canvasPosition": {
         "col": 3,
         "row": 3
-      }
+      },
+      "specs": [
+        [
+          "Plumbing & bath fittings",
+          "Jaquar"
+        ],
+        [
+          "Wires & cables",
+          "Finolex"
+        ],
+        [
+          "Paints",
+          "Asian Paints · Berger"
+        ],
+        [
+          "Cement",
+          "UltraTech"
+        ],
+        [
+          "Steel",
+          "Tata"
+        ]
+      ]
     },
     {
       "id": "sadhna-ar",
@@ -2178,7 +2204,8 @@ window.VASTUCHITRA = {
         }
       ],
       "action": {
-        "type": "detail"
+        "type": "url",
+        "url": "https://tour.panoee.net/6a0d8aa91700bd36075d6598"
       },
       "tile": {
         "style": "logo",
