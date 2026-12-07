@@ -215,6 +215,10 @@
       clientProjects=window.VASTUCHITRA_CLIENT_CONFIGURATOR(clientProjects);
       settings.clientConfiguratorVersion=1;
     }
+    if(settings.clientConfiguratorIconVersion!==1 && window.VASTUCHITRA_CLIENT_CONFIGURATOR_ICON){
+      clientProjects=window.VASTUCHITRA_CLIENT_CONFIGURATOR_ICON(clientProjects);
+      settings.clientConfiguratorIconVersion=1;
+    }
     return { ...config, settings, personalProjects:window.VASTUCHITRA_CLIENT_ASSETS ? window.VASTUCHITRA_CLIENT_ASSETS(clientProjects) : clientProjects };
   }
   window.VASTUCHITRA_COMMERCIAL = (config, offline = false) => {

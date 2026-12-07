@@ -202,7 +202,8 @@ window.VASTUCHITRA = {
     "clientLayoutRevision": "approved-2026-12-07",
     "clientDestinationsVersion": 1,
     "clientNewsletterVersion": 1,
-    "clientConfiguratorVersion": 1
+    "clientConfiguratorVersion": 1,
+    "clientConfiguratorIconVersion": 1
   },
   "projects": [
     {
@@ -2256,7 +2257,7 @@ window.VASTUCHITRA = {
         "showTitle": true,
         "showCategory": false,
         "showDescription": false,
-        "logoSrc": "/public/Client/vr-icon.webp",
+        "logoSrc": "/public/Client/configurator-icon.svg",
         "color": "#5737b0",
         "logoIcon": null,
         "iconArtwork": true

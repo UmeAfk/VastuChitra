@@ -325,4 +325,6 @@
   window.VASTUCHITRA_CLIENT=window.VASTUCHITRA_CLIENT.map(project=>project.id==='sadhna-ipds'?{...project,action:{type:'url',url:'https://ipdss.vercel.app/'}}:project);
   window.VASTUCHITRA_CLIENT_CONFIGURATOR=projects=>projects.map(project=>project.id==='sadhna-360'?{...project,tile:{...project.tile,logoSrc:'/public/Client/vr-icon.webp',logoIcon:null}}:project.id==='sadhna-vr'&&['Virtual reality','Immersive configurator'].includes(project.title)?{...project,title:'Immersive configurator'}:project);
   window.VASTUCHITRA_CLIENT=window.VASTUCHITRA_CLIENT_CONFIGURATOR(window.VASTUCHITRA_CLIENT);
+  window.VASTUCHITRA_CLIENT_CONFIGURATOR_ICON=projects=>projects.map(project=>project.id==='sadhna-vr'?{...project,tile:{...project.tile,logoSrc:'/public/Client/configurator-icon.svg',logoIcon:null}}:project);
+  window.VASTUCHITRA_CLIENT=window.VASTUCHITRA_CLIENT_CONFIGURATOR_ICON(window.VASTUCHITRA_CLIENT);
 })();
