@@ -192,6 +192,17 @@
       settings.clientIpdsTileVersion=1;
     }
     clientProjects=clientProjects.map(project=>project.id==='sadhna-ipds' ? {...project,action:{type:'none'},tile:{...project.tile,color:'#007e83',style:'logo',logoSrc:'/public/Logo/ipds-white.webp',iconArtwork:true,showTitle:false,showCategory:false,showDescription:false}} : project);
+    // Publish the approved wall once, preserving later shared Admin edits.
+    if(settings.clientLayoutRevision!==window.VASTUCHITRA_CLIENT_LAYOUT_REVISION && Object.keys(window.VASTUCHITRA_CLIENT_COMPOSITION).every(key=>clientProjects.some(project=>project.id==='sadhna-'+key))){
+      const composition=window.VASTUCHITRA_CLIENT_COMPOSITION;
+      clientProjects=clientProjects.map(project=>{
+        const slot=composition[project.id.replace('sadhna-','')];
+        return slot ? {...project,size:[...slot.size],canvasPosition:{col:slot.col,row:slot.row}} : project;
+      });
+      const order=Object.keys(composition).sort((a,b)=>composition[a].row-composition[b].row||composition[a].col-composition[b].col).map(key=>'sadhna-'+key);
+      clientProjects.sort((a,b)=>(order.includes(a.id)?order.indexOf(a.id):order.length)-(order.includes(b.id)?order.indexOf(b.id):order.length));
+      settings.clientLayoutRevision=window.VASTUCHITRA_CLIENT_LAYOUT_REVISION;
+    }
     return { ...config, settings, personalProjects:window.VASTUCHITRA_CLIENT_ASSETS ? window.VASTUCHITRA_CLIENT_ASSETS(clientProjects) : clientProjects };
   }
   window.VASTUCHITRA_COMMERCIAL = (config, offline = false) => {

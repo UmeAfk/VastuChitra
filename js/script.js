@@ -181,9 +181,10 @@ if (CFG.pinLogo === false){
   }, {passive:true});
 }
 const byId = new Map();
+const CLIENT_LAYOUT_REVISION=CLIENT ? CFG.clientLayoutRevision || window.VASTUCHITRA_CLIENT_LAYOUT_REVISION : '';
 const COLOUR_COPY_KEY='vastuchitra-colour-copies-v1-'+(CFG.presentationMode||'commercial');
 const colourCopies=new Map();
-try{for(const copy of JSON.parse(localStorage.getItem(COLOUR_COPY_KEY)||'[]'))if(copy.id?.startsWith('colour-copy-')&&copy.clientKind==='colour'&&/^#[0-9a-f]{6}$/i.test(copy.tile?.color||''))colourCopies.set(copy.id,copy);}catch{}
+try{if(!CLIENT || JSON.parse(localStorage.getItem('vastuchitra-client-canvas-v3')||'null')?.revision===CLIENT_LAYOUT_REVISION)for(const copy of JSON.parse(localStorage.getItem(COLOUR_COPY_KEY)||'[]'))if(copy.id?.startsWith('colour-copy-')&&copy.clientKind==='colour'&&/^#[0-9a-f]{6}$/i.test(copy.tile?.color||''))colourCopies.set(copy.id,copy);}catch{}
 let editing = false;
 let loopingCanvas = null;
 
@@ -433,10 +434,10 @@ function saveLayout(record=true){
   const sizes = {};
   allCards().forEach(c => { sizes[c.dataset.id] = sizeOf(c); });
   const catalogOrder = PROJECTS.map(project => project.id);
-  try { localStorage.setItem(COLOUR_COPY_KEY,JSON.stringify([...colourCopies.values()]));localStorage.setItem(LAYOUT_KEY, JSON.stringify({ order, sizes, positions:layoutPositions, catalogOrder })); } catch {}
+  try { localStorage.setItem(COLOUR_COPY_KEY,JSON.stringify([...colourCopies.values()]));localStorage.setItem(LAYOUT_KEY, JSON.stringify({ order, sizes, positions:layoutPositions, catalogOrder, revision:CLIENT_LAYOUT_REVISION })); } catch {}
 }
 function loadLayout(){
-  try { const raw = localStorage.getItem(LAYOUT_KEY); return raw ? JSON.parse(raw) : null; } catch { return null; }
+  try { const raw = localStorage.getItem(LAYOUT_KEY); const saved=raw ? JSON.parse(raw) : null; return CLIENT && saved?.revision!==CLIENT_LAYOUT_REVISION ? null : saved; } catch { return null; }
 }
 function initLayout(){
   applyDefaultSizes();

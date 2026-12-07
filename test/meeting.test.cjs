@@ -52,7 +52,7 @@ test('legacy Personal mode migrates to Heritage without losing temple projects',
   const { config } = load('', undefined, 'showcase.example.com', 'https:', saved);
   assert.equal(config.settings.presentationMode, 'heritage');
   assert.equal(config.heritageProjects[0].id, 'temple-kept');
-  assert.equal(config.personalProjects.length, 23);
+  assert.equal(config.personalProjects.length, 21);
   assert.ok(config.personalProjects.every(p => p.id.startsWith('sadhna-')));
 });
 
@@ -69,7 +69,7 @@ test('Client covers all requested experiences and keeps custom cards during star
   const custom = {id:'client-custom',title:'Saved client work',slides:[]};
   const saved = {settings:{presentationMode:'personal',catalogModesVersion:1},projects:[],personalProjects:[custom]};
   const {config} = load('',undefined,'showcase.example.com','https:',saved);
-  for (const kind of ['overview','rera','renders','film','ar','vr','projection','balcony','documents','360','people','camera','tools','partners','green','balcony-simulator','design-intent','mep']){
+  for (const kind of ['overview','rera','renders','film','ar','vr','documents','360','people','camera','tools','partners','green','balcony-simulator','design-intent','mep']){
     assert.ok(config.personalProjects.some(p => p.clientKind === kind),kind);
   }
   assert.ok(config.personalProjects.some(p => p.id === custom.id));
@@ -94,7 +94,7 @@ test('Client exhibition composition has no overlapping tiles or empty cells', ()
       occupied.add(key);
     }
   }
-  assert.equal(occupied.size,88);
+  assert.equal(occupied.size,56);
 });
 
 test('Client redesign preserves custom titles and sizes', () => {
@@ -168,4 +168,12 @@ test('client feature icons and passive IPDS identity use monochrome artwork',()=
   }
   const ipds=config.personalProjects.find(project=>project.id==='sadhna-ipds');
   assert.equal(ipds.tile.color,'#007e83');assert.equal(ipds.tile.logoSrc,'/public/Logo/ipds-white.webp');assert.equal(ipds.action.type,'none');
+});
+
+
+test('published Client wall matches the approved offline composition',()=>{
+  const shared=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/site-config.json'),'utf8'));
+  const {config}=load('',undefined,'showcase.example.com','https:');
+  assert.equal(shared.settings.clientLayoutRevision,'approved-2026-12-07');
+  assert.deepEqual(JSON.parse(JSON.stringify(config.personalProjects.map(p=>[p.id,Array.from(p.size),{...p.canvasPosition}]))),shared.personalProjects.map(p=>[p.id,p.size,p.canvasPosition]));
 });

@@ -198,7 +198,8 @@ window.VASTUCHITRA = {
     "clientOverviewImageVersion": 1,
     "clientVrImageVersion": 1,
     "clientWhiteIconsVersion": 1,
-    "clientIpdsTileVersion": 1
+    "clientIpdsTileVersion": 1,
+    "clientLayoutRevision": "approved-2026-12-07"
   },
   "projects": [
     {
@@ -1675,7 +1676,7 @@ window.VASTUCHITRA = {
       "cat": "The project",
       "sub": "A place to make your own.",
       "size": [
-        4,
+        3,
         2
       ],
       "clientKind": "overview",
@@ -1694,8 +1695,13 @@ window.VASTUCHITRA = {
       },
       "tile": {
         "style": "gradient",
-        "color": "#ece6da",
-        "frame": false
+        "gradient": "ember",
+        "frame": false,
+        "showTitle": true,
+        "showCategory": true,
+        "showDescription": true,
+        "logoSrc": "",
+        "color": "#ece6da"
       },
       "desc": "Shree Sadhna brings every part of the project into one place: the architecture, the views, the people and the experiences. This is a presentation preview; project facts and final artwork will be added with the client.",
       "specs": [
@@ -1705,19 +1711,55 @@ window.VASTUCHITRA = {
         ],
         [
           "Location",
-          "To be added"
+          "Vile Parle East, Mumbai"
         ],
         [
           "Developer",
-          "To be added"
-        ],
-        [
-          "Presentation",
-          "Preview artwork from the studio library"
+          "IPDS"
         ]
       ],
       "canvasPosition": {
         "col": 0,
+        "row": 0
+      }
+    },
+    {
+      "id": "sadhna-tools",
+      "title": "Immersive Experience",
+      "cat": "12 / Software & workflow",
+      "sub": "Software & workflow",
+      "size": [
+        1,
+        2
+      ],
+      "clientKind": "tools",
+      "icon": "cube",
+      "accent": "gold",
+      "fx": "fade",
+      "interval": 6500,
+      "slides": [
+        {
+          "src": "/public/Client/14.webp",
+          "pos": "50% 50%"
+        }
+      ],
+      "action": {
+        "type": "detail"
+      },
+      "tile": {
+        "style": "logo",
+        "gradient": "ember",
+        "frame": false,
+        "showTitle": true,
+        "showCategory": false,
+        "showDescription": false,
+        "logoSrc": null,
+        "color": "#3853a5",
+        "logoIcon": "cube"
+      },
+      "desc": "A place to credit the production software and tools actually used on this project. Add confirmed software names and their role in the specifications.",
+      "canvasPosition": {
+        "col": 3,
         "row": 0
       }
     },
@@ -1824,6 +1866,48 @@ window.VASTUCHITRA = {
       }
     },
     {
+      "id": "sadhna-ipds",
+      "title": "IPDS",
+      "cat": "Studio logo",
+      "sub": "",
+      "size": [
+        1,
+        1
+      ],
+      "clientKind": "brand",
+      "icon": "frames",
+      "accent": "aqua",
+      "fx": "fade",
+      "interval": 6500,
+      "slides": [
+        {
+          "src": "/api/admin?action=media&path=public%2FClient%2Fuploads%2F1795780571620-a50bfc-dlogo-copy.webp",
+          "pos": "50% 50%"
+        }
+      ],
+      "action": {
+        "type": "exe"
+      },
+      "tile": {
+        "style": "logo",
+        "gradient": "ember",
+        "frame": false,
+        "showTitle": false,
+        "showCategory": false,
+        "showDescription": false,
+        "logoSrc": "/api/admin?action=media&path=public%2FClient%2Fuploads%2F1795780571620-a50bfc-dlogo-copy.webp",
+        "color": "#008080"
+      },
+      "previousSize": [
+        1,
+        1
+      ],
+      "canvasPosition": {
+        "col": 0,
+        "row": 2
+      }
+    },
+    {
       "id": "sadhna-clay",
       "title": "Colour study",
       "cat": "Palette",
@@ -1850,7 +1934,7 @@ window.VASTUCHITRA = {
         "showDescription": false
       },
       "canvasPosition": {
-        "col": 0,
+        "col": 1,
         "row": 2
       }
     },
@@ -1860,8 +1944,8 @@ window.VASTUCHITRA = {
       "cat": "02 / RERA & project facts",
       "sub": "RERA & project facts · Awaiting details",
       "size": [
-        3,
-        1
+        1,
+        3
       ],
       "clientKind": "rera",
       "icon": "blueprint",
@@ -1903,122 +1987,10 @@ window.VASTUCHITRA = {
         ]
       ],
       "canvasPosition": {
-        "col": 1,
+        "col": 2,
         "row": 2
       },
       "reraNumber": "FFDFH541316556854H"
-    },
-    {
-      "id": "sadhna-walkthrough",
-      "title": "Walkthrough video",
-      "cat": "03 / Walkthrough film",
-      "sub": "Shree Sadhna walkthrough film",
-      "size": [
-        4,
-        2
-      ],
-      "clientKind": "film",
-      "icon": "reel",
-      "accent": "gold",
-      "fx": "fade",
-      "interval": 6500,
-      "slides": [
-        {
-          "src": "/public/Client/Walkthrough.mp4"
-        }
-      ],
-      "action": {
-        "type": "detail"
-      },
-      "desc": "Watch the Shree Sadhna architectural walkthrough.",
-      "canvasPosition": {
-        "col": 0,
-        "row": 3
-      },
-      "tile": {
-        "style": "image"
-      },
-      "poster": "/public/Client/walkthrough-poster.webp"
-    },
-    {
-      "id": "sadhna-vr",
-      "title": "Virtual reality",
-      "cat": "05 / Virtual reality",
-      "sub": "Virtual reality · Not connected",
-      "size": [
-        2,
-        1
-      ],
-      "clientKind": "vr",
-      "icon": "vr",
-      "accent": "gold",
-      "fx": "fade",
-      "interval": 6500,
-      "slides": [
-        {
-          "src": "/media/oculus.webp",
-          "pos": "50% 32.7%"
-        }
-      ],
-      "action": {
-        "type": "detail"
-      },
-      "tile": {
-        "style": "logo",
-        "gradient": "ember",
-        "frame": false,
-        "showTitle": true,
-        "showCategory": false,
-        "showDescription": false,
-        "logoSrc": "/public/Client/vr-icon.webp",
-        "color": "#5737b0",
-        "logoIcon": null,
-        "iconArtwork": true
-      },
-      "desc": "Explore the development at full scale. Connect the VR application or hosted experience in this card’s Action settings.",
-      "canvasPosition": {
-        "col": 4,
-        "row": 3
-      }
-    },
-    {
-      "id": "sadhna-ar",
-      "title": "Augmented reality",
-      "cat": "04 / Augmented reality",
-      "sub": "Augmented reality · Not connected",
-      "size": [
-        2,
-        1
-      ],
-      "clientKind": "ar",
-      "icon": "ar",
-      "accent": "gold",
-      "fx": "fade",
-      "interval": 6500,
-      "slides": [
-        {
-          "src": "/public/Client/7.webp",
-          "pos": "50% 50%"
-        }
-      ],
-      "action": {
-        "type": "detail"
-      },
-      "tile": {
-        "style": "logo",
-        "frame": false,
-        "color": "#007e83",
-        "logoIcon": "ar",
-        "logoSrc": null,
-        "showTitle": true,
-        "showCategory": false,
-        "showDescription": false
-      },
-      "desc": "A dedicated entry to the project’s augmented reality model. Add the hosted AR experience URL in this card’s Action settings.",
-      "canvasPosition": {
-        "col": 6,
-        "row": 3
-      }
     },
     {
       "id": "sadhna-sage",
@@ -2047,8 +2019,142 @@ window.VASTUCHITRA = {
         "showDescription": false
       },
       "canvasPosition": {
+        "col": 3,
+        "row": 2
+      }
+    },
+    {
+      "id": "sadhna-design-intent",
+      "title": "Design intent",
+      "cat": "Design intent",
+      "sub": "The idea behind the architecture",
+      "size": [
+        2,
+        2
+      ],
+      "clientKind": "design-intent",
+      "icon": "blueprint",
+      "accent": "gold",
+      "fx": "fade",
+      "interval": 6500,
+      "slides": [
+        {
+          "src": "/api/admin?action=media&path=public%2FClient%2Fuploads%2F1795781194427-6a47b8-Gemini_Generated_Image_4k45kc4k45kc4k45.webp",
+          "pos": "50% 50%"
+        }
+      ],
+      "action": {
+        "type": "detail"
+      },
+      "desc": "A place for the architectural concept, site response, design decisions and material story. The current images are studio preview artwork; add the approved Shree Sadhna design narrative here.",
+      "specs": [
+        [
+          "Architectural concept",
+          "To be added"
+        ],
+        [
+          "Site response",
+          "To be added"
+        ],
+        [
+          "Materials & character",
+          "To be added"
+        ]
+      ],
+      "previousSize": [
+        2,
+        2
+      ],
+      "canvasPosition": {
+        "col": 0,
+        "row": 3
+      },
+      "tile": {
+        "style": "image",
+        "gradient": "ember",
+        "frame": true,
+        "showTitle": true,
+        "showCategory": true,
+        "showDescription": true,
+        "logoSrc": ""
+      }
+    },
+    {
+      "id": "sadhna-partners",
+      "title": "Brand partners",
+      "cat": "13 / Associated brands",
+      "sub": "Associated brands",
+      "size": [
+        1,
+        2
+      ],
+      "clientKind": "partners",
+      "icon": "garden",
+      "accent": "gold",
+      "fx": "fade",
+      "interval": 6500,
+      "slides": [
+        {
+          "src": "/public/Client/17.webp",
+          "pos": "50% 50%"
+        }
+      ],
+      "action": {
+        "type": "detail"
+      },
+      "tile": {
+        "style": "image",
+        "gradient": "ember",
+        "frame": false,
+        "showTitle": true,
+        "showCategory": false,
+        "showDescription": false,
+        "logoSrc": "/public/Client/brand-partners-card.webp",
+        "logoIcon": null
+      },
+      "desc": "Credits for the brands and partners associated with Shree Sadhna. Add confirmed names, logos and links once supplied.",
+      "canvasPosition": {
+        "col": 3,
+        "row": 3
+      }
+    },
+    {
+      "id": "sadhna-ar",
+      "title": "Augmented reality",
+      "cat": "04 / Augmented reality",
+      "sub": "Augmented reality · Not connected",
+      "size": [
+        1,
+        1
+      ],
+      "clientKind": "ar",
+      "icon": "ar",
+      "accent": "gold",
+      "fx": "fade",
+      "interval": 6500,
+      "slides": [
+        {
+          "src": "/public/Client/7.webp",
+          "pos": "50% 50%"
+        }
+      ],
+      "action": {
+        "type": "detail"
+      },
+      "tile": {
+        "style": "logo",
+        "frame": false,
+        "color": "#007e83",
+        "logoIcon": "ar",
+        "logoSrc": null,
+        "showTitle": true,
+        "showCategory": false,
+        "showDescription": false
+      },
+      "desc": "A dedicated entry to the project’s augmented reality model. Add the hosted AR experience URL in this card’s Action settings.",
+      "canvasPosition": {
         "col": 4,
-        "row": 4
+        "row": 3
       }
     },
     {
@@ -2057,7 +2163,7 @@ window.VASTUCHITRA = {
       "cat": "07 / Interactive 360°",
       "sub": "Interactive 360° tour · Not connected",
       "size": [
-        3,
+        2,
         1
       ],
       "clientKind": "360",
@@ -2087,41 +2193,204 @@ window.VASTUCHITRA = {
       "desc": "An interactive tour of the project. Connect the published 360° walkthrough through this card’s URL action.",
       "canvasPosition": {
         "col": 5,
-        "row": 4
+        "row": 3
       }
     },
     {
-      "id": "sadhna-balcony",
-      "title": "Balcony views",
-      "cat": "06 / Balcony views",
-      "sub": "Balcony views & perspectives",
+      "id": "sadhna-vr",
+      "title": "Virtual reality",
+      "cat": "05 / Virtual reality",
+      "sub": "Virtual reality · Not connected",
       "size": [
-        3,
-        2
+        1,
+        1
       ],
-      "clientKind": "balcony",
-      "icon": "landscape",
+      "clientKind": "vr",
+      "icon": "vr",
       "accent": "gold",
       "fx": "fade",
       "interval": 6500,
       "slides": [
         {
-          "src": "/public/Client/8.webp",
-          "pos": "50% 50%"
-        },
+          "src": "/api/admin?action=media&path=public%2FClient%2Fuploads%2F1795779544147-9c2e86-vr-headset.webp",
+          "pos": "50% 32.7%"
+        }
+      ],
+      "action": {
+        "type": "detail"
+      },
+      "tile": {
+        "style": "logo",
+        "gradient": "ember",
+        "frame": false,
+        "showTitle": true,
+        "showCategory": false,
+        "showDescription": false,
+        "logoSrc": "/public/Client/vr-icon.webp",
+        "color": "#5737b0",
+        "logoIcon": null,
+        "iconArtwork": true
+      },
+      "desc": "Explore the development at full scale. Connect the VR application or hosted experience in this card’s Action settings.",
+      "canvasPosition": {
+        "col": 7,
+        "row": 3
+      }
+    },
+    {
+      "id": "sadhna-walkthrough",
+      "title": "Walkthrough video",
+      "cat": "",
+      "sub": "",
+      "size": [
+        2,
+        2
+      ],
+      "clientKind": "film",
+      "icon": "reel",
+      "accent": "gold",
+      "fx": "fade",
+      "interval": 6500,
+      "slides": [
         {
-          "src": "/public/Client/9.webp",
-          "pos": "50% 50%"
-        },
-        {
-          "src": "/public/Client/4.webp",
+          "src": "/public/Client/Walkthrough.mp4",
           "pos": "50% 50%"
         }
       ],
       "action": {
         "type": "detail"
       },
-      "desc": "A gallery for views from individual balconies and floors. Current images are preview artwork; approved floor and direction labels can be added as specifications.",
+      "desc": "Watch the Shree Sadhna architectural walkthrough.",
+      "canvasPosition": {
+        "col": 4,
+        "row": 4
+      },
+      "tile": {
+        "style": "video",
+        "gradient": "ember",
+        "frame": true,
+        "showTitle": true,
+        "showCategory": true,
+        "showDescription": true,
+        "logoSrc": ""
+      },
+      "poster": "/public/Client/walkthrough-poster.webp"
+    },
+    {
+      "id": "sadhna-people",
+      "title": "Project team",
+      "cat": "11 / Project team",
+      "sub": "Project team & credits",
+      "size": [
+        2,
+        2
+      ],
+      "clientKind": "people",
+      "icon": "building",
+      "accent": "gold",
+      "fx": "fade",
+      "interval": 6500,
+      "slides": [
+        {
+          "src": "/media/Team_forming.webp",
+          "pos": "50% 42.4%"
+        }
+      ],
+      "action": {
+        "type": "detail"
+      },
+      "tile": {
+        "style": "logo",
+        "gradient": "ember",
+        "frame": false,
+        "showTitle": true,
+        "showCategory": false,
+        "showDescription": false,
+        "logoSrc": "/public/Client/team-icon.webp",
+        "color": "#007e83",
+        "logoIcon": null,
+        "iconArtwork": true
+      },
+      "desc": "Credits for the people who brought the project together. Add the actual names and roles in this card’s specifications.",
+      "specs": [
+        [
+          "Developer",
+          "To be added"
+        ],
+        [
+          "Architect",
+          "To be added"
+        ],
+        [
+          "Visualization & experiences",
+          "To be confirmed"
+        ],
+        [
+          "Project consultants",
+          "To be added"
+        ]
+      ],
+      "canvasPosition": {
+        "col": 6,
+        "row": 4
+      }
+    },
+    {
+      "id": "sadhna-mep",
+      "title": "MEP & coordination",
+      "cat": "MEP & coordination",
+      "sub": "Building systems, brought together",
+      "size": [
+        1,
+        2
+      ],
+      "clientKind": "mep",
+      "icon": "model",
+      "accent": "gold",
+      "fx": "fade",
+      "interval": 6500,
+      "slides": [
+        {
+          "src": "/public/Client/6.webp",
+          "pos": "50% 50%"
+        }
+      ],
+      "action": {
+        "type": "detail"
+      },
+      "tile": {
+        "style": "logo",
+        "frame": false,
+        "color": "#a05216",
+        "logoIcon": "model",
+        "logoSrc": null,
+        "showTitle": true,
+        "showCategory": false,
+        "showDescription": false
+      },
+      "desc": "Explore the mechanical, electrical and plumbing systems behind the project. Add approved diagrams, coordination views and system information, or connect a model viewer through this card’s Action settings.",
+      "specs": [
+        [
+          "Mechanical / ventilation",
+          "To be supplied"
+        ],
+        [
+          "Electrical systems",
+          "To be supplied"
+        ],
+        [
+          "Plumbing & drainage",
+          "To be supplied"
+        ],
+        [
+          "Fire & life safety",
+          "To be supplied"
+        ]
+      ],
+      "previousSize": [
+        2,
+        2
+      ],
       "canvasPosition": {
         "col": 0,
         "row": 5
@@ -2133,7 +2402,7 @@ window.VASTUCHITRA = {
       "cat": "09 / Brochures & plans",
       "sub": "Brochure & floor plans",
       "size": [
-        3,
+        2,
         2
       ],
       "clientKind": "documents",
@@ -2143,7 +2412,7 @@ window.VASTUCHITRA = {
       "interval": 6500,
       "slides": [
         {
-          "src": "/public/Client/1.webp",
+          "src": "/public/Client/15.webp",
           "pos": "50% 50%"
         }
       ],
@@ -2161,7 +2430,7 @@ window.VASTUCHITRA = {
       },
       "desc": "The project brochure, floor plans and information pack will be available here. Add an approved PDF URL as this card’s action when ready.",
       "canvasPosition": {
-        "col": 3,
+        "col": 1,
         "row": 5
       },
       "brochurePages": [
@@ -2220,22 +2489,22 @@ window.VASTUCHITRA = {
       ]
     },
     {
-      "id": "sadhna-projection",
-      "title": "Projection mapping",
-      "cat": "08 / Projection mapping",
-      "sub": "Projection mapping · Not connected",
+      "id": "sadhna-green",
+      "title": "Green Building",
+      "cat": "Green building status",
+      "sub": "Green building status · Awaiting details",
       "size": [
-        2,
+        1,
         1
       ],
-      "clientKind": "projection",
-      "icon": "projector",
+      "clientKind": "green",
+      "icon": "garden",
       "accent": "gold",
       "fx": "fade",
       "interval": 6500,
       "slides": [
         {
-          "src": "/public/Client/15.webp",
+          "src": "/public/Client/9.webp",
           "pos": "50% 50%"
         }
       ],
@@ -2244,18 +2513,122 @@ window.VASTUCHITRA = {
       },
       "tile": {
         "style": "logo",
+        "gradient": "ember",
         "frame": false,
-        "color": "#a52d72",
-        "logoIcon": "projector",
-        "logoSrc": null,
         "showTitle": true,
+        "showCategory": false,
+        "showDescription": false,
+        "logoSrc": null,
+        "color": "#167547",
+        "logoIcon": "garden"
+      },
+      "desc": "The project’s environmental goals, resource strategy and verified green building status belong here. No certification, rating or performance claim has been supplied yet.",
+      "specs": [
+        [
+          "Certification / rating",
+          "To be confirmed"
+        ],
+        [
+          "Energy strategy",
+          "To be added"
+        ],
+        [
+          "Water & reuse",
+          "To be added"
+        ],
+        [
+          "Landscape & materials",
+          "To be added"
+        ]
+      ],
+      "previousSize": [
+        2,
+        2
+      ],
+      "canvasPosition": {
+        "col": 3,
+        "row": 5
+      }
+    },
+    {
+      "id": "sadhna-ochre",
+      "title": "Colour study",
+      "cat": "Palette",
+      "sub": "",
+      "size": [
+        1,
+        1
+      ],
+      "clientKind": "colour",
+      "icon": "frames",
+      "accent": "gold",
+      "fx": "fade",
+      "interval": 6500,
+      "slides": [],
+      "action": {
+        "type": "none"
+      },
+      "tile": {
+        "style": "gradient",
+        "color": "#c3a471",
+        "frame": false,
+        "showTitle": false,
         "showCategory": false,
         "showDescription": false
       },
-      "desc": "A home for the project’s projection mapping film or installation. Upload the film in Media or connect the installation application in Action settings.",
       "canvasPosition": {
-        "col": 6,
-        "row": 5
+        "col": 3,
+        "row": 6
+      }
+    },
+    {
+      "id": "sadhna-site",
+      "title": "Live Construction Updates",
+      "cat": "10 / Site camera",
+      "sub": "Site camera · Not connected",
+      "size": [
+        2,
+        1
+      ],
+      "clientKind": "camera",
+      "icon": "projector",
+      "accent": "gold",
+      "fx": "fade",
+      "interval": 6500,
+      "slides": [
+        {
+          "src": "/public/Client/8.webp",
+          "pos": "50% 50%"
+        }
+      ],
+      "action": {
+        "type": "detail"
+      },
+      "tile": {
+        "style": "logo",
+        "gradient": "ember",
+        "frame": false,
+        "showTitle": true,
+        "showCategory": false,
+        "showDescription": false,
+        "logoSrc": null,
+        "color": "#155c6e",
+        "logoIcon": "projector"
+      },
+      "desc": "The live site camera has not been connected. Add an authorized, embeddable camera URL in this card’s Action settings. This preview does not display a live feed.",
+      "specs": [
+        [
+          "Feed status",
+          "Not connected"
+        ],
+        [
+          "Site / camera",
+          "To be added"
+        ]
+      ],
+      "canvasPosition": {
+        "col": 4,
+        "row": 6
       }
     },
     {
@@ -2290,404 +2663,13 @@ window.VASTUCHITRA = {
       }
     },
     {
-      "id": "sadhna-tools",
-      "title": "Software used",
-      "cat": "12 / Software & workflow",
-      "sub": "Software & workflow",
-      "size": [
-        1,
-        1
-      ],
-      "clientKind": "tools",
-      "icon": "cube",
-      "accent": "gold",
-      "fx": "fade",
-      "interval": 6500,
-      "slides": [
-        {
-          "src": "/public/Client/14.webp",
-          "pos": "50% 50%"
-        }
-      ],
-      "action": {
-        "type": "detail"
-      },
-      "tile": {
-        "style": "logo",
-        "frame": false,
-        "color": "#3853a5",
-        "logoIcon": "cube",
-        "logoSrc": null,
-        "showTitle": true,
-        "showCategory": false,
-        "showDescription": false
-      },
-      "desc": "A place to credit the production software and tools actually used on this project. Add confirmed software names and their role in the specifications.",
-      "canvasPosition": {
-        "col": 7,
-        "row": 6
-      }
-    },
-    {
-      "id": "sadhna-green",
-      "title": "Green building status",
-      "cat": "Green building status",
-      "sub": "Green building status · Awaiting details",
-      "size": [
-        2,
-        2
-      ],
-      "clientKind": "green",
-      "icon": "garden",
-      "accent": "gold",
-      "fx": "fade",
-      "interval": 6500,
-      "slides": [
-        {
-          "src": "/public/Client/9.webp",
-          "pos": "50% 50%"
-        }
-      ],
-      "action": {
-        "type": "detail"
-      },
-      "tile": {
-        "style": "logo",
-        "frame": false,
-        "color": "#167547",
-        "logoIcon": "garden",
-        "logoSrc": null,
-        "showTitle": true,
-        "showCategory": false,
-        "showDescription": false
-      },
-      "desc": "The project’s environmental goals, resource strategy and verified green building status belong here. No certification, rating or performance claim has been supplied yet.",
-      "specs": [
-        [
-          "Certification / rating",
-          "To be confirmed"
-        ],
-        [
-          "Energy strategy",
-          "To be added"
-        ],
-        [
-          "Water & reuse",
-          "To be added"
-        ],
-        [
-          "Landscape & materials",
-          "To be added"
-        ]
-      ],
-      "previousSize": [
-        2,
-        2
-      ],
-      "canvasPosition": {
-        "col": 0,
-        "row": 7
-      }
-    },
-    {
-      "id": "sadhna-people",
-      "title": "Project team",
-      "cat": "11 / Project team",
-      "sub": "Project team & credits",
-      "size": [
-        2,
-        1
-      ],
-      "clientKind": "people",
-      "icon": "building",
-      "accent": "gold",
-      "fx": "fade",
-      "interval": 6500,
-      "slides": [
-        {
-          "src": "/media/Team_forming.webp",
-          "pos": "50% 42.4%"
-        }
-      ],
-      "action": {
-        "type": "detail"
-      },
-      "tile": {
-        "style": "logo",
-        "gradient": "ember",
-        "frame": false,
-        "showTitle": true,
-        "showCategory": false,
-        "showDescription": false,
-        "logoSrc": "/public/Client/team-icon.webp",
-        "color": "#007e83",
-        "logoIcon": null,
-        "iconArtwork": true
-      },
-      "desc": "Credits for the people who brought the project together. Add the actual names and roles in this card’s specifications.",
-      "specs": [
-        [
-          "Developer",
-          "To be added"
-        ],
-        [
-          "Architect",
-          "To be added"
-        ],
-        [
-          "Visualization & experiences",
-          "To be confirmed"
-        ],
-        [
-          "Project consultants",
-          "To be added"
-        ]
-      ],
-      "canvasPosition": {
-        "col": 2,
-        "row": 7
-      }
-    },
-    {
-      "id": "sadhna-site",
-      "title": "Live site camera",
-      "cat": "10 / Site camera",
-      "sub": "Site camera · Not connected",
-      "size": [
-        4,
-        1
-      ],
-      "clientKind": "camera",
-      "icon": "projector",
-      "accent": "gold",
-      "fx": "fade",
-      "interval": 6500,
-      "slides": [
-        {
-          "src": "/public/Client/8.webp",
-          "pos": "50% 50%"
-        }
-      ],
-      "action": {
-        "type": "detail"
-      },
-      "tile": {
-        "style": "logo",
-        "frame": false,
-        "color": "#155c6e",
-        "logoIcon": "projector",
-        "logoSrc": null,
-        "showTitle": true,
-        "showCategory": false,
-        "showDescription": false
-      },
-      "desc": "The live site camera has not been connected. Add an authorized, embeddable camera URL in this card’s Action settings. This preview does not display a live feed.",
-      "specs": [
-        [
-          "Feed status",
-          "Not connected"
-        ],
-        [
-          "Site / camera",
-          "To be added"
-        ]
-      ],
-      "canvasPosition": {
-        "col": 4,
-        "row": 7
-      }
-    },
-    {
-      "id": "sadhna-partners",
-      "title": "Brand partners",
-      "cat": "13 / Associated brands",
-      "sub": "Associated brands",
-      "size": [
-        2,
-        1
-      ],
-      "clientKind": "partners",
-      "icon": "garden",
-      "accent": "gold",
-      "fx": "fade",
-      "interval": 6500,
-      "slides": [
-        {
-          "src": "/media/Indian%20Brands%20Logo%20Collage_1.png",
-          "pos": "50% 50%"
-        }
-      ],
-      "action": {
-        "type": "detail"
-      },
-      "tile": {
-        "style": "logo",
-        "gradient": "ember",
-        "frame": false,
-        "showTitle": true,
-        "showCategory": false,
-        "showDescription": false,
-        "logoSrc": "/public/Client/brand-partners-card.webp",
-        "color": "#ffffff",
-        "logoIcon": null
-      },
-      "desc": "Credits for the brands and partners associated with Shree Sadhna. Add confirmed names, logos and links once supplied.",
-      "canvasPosition": {
-        "col": 2,
-        "row": 8
-      }
-    },
-    {
-      "id": "sadhna-ochre",
-      "title": "Colour study",
-      "cat": "Palette",
-      "sub": "",
-      "size": [
-        1,
-        1
-      ],
-      "clientKind": "colour",
-      "icon": "frames",
-      "accent": "gold",
-      "fx": "fade",
-      "interval": 6500,
-      "slides": [],
-      "action": {
-        "type": "none"
-      },
-      "tile": {
-        "style": "gradient",
-        "color": "#c3a471",
-        "frame": false,
-        "showTitle": false,
-        "showCategory": false,
-        "showDescription": false
-      },
-      "canvasPosition": {
-        "col": 4,
-        "row": 8
-      }
-    },
-    {
-      "id": "sadhna-mep",
-      "title": "MEP & coordination",
-      "cat": "MEP & coordination",
-      "sub": "Building systems, brought together",
-      "size": [
-        2,
-        1
-      ],
-      "clientKind": "mep",
-      "icon": "model",
-      "accent": "gold",
-      "fx": "fade",
-      "interval": 6500,
-      "slides": [
-        {
-          "src": "/public/Client/6.webp",
-          "pos": "50% 50%"
-        }
-      ],
-      "action": {
-        "type": "detail"
-      },
-      "tile": {
-        "style": "logo",
-        "frame": false,
-        "color": "#a05216",
-        "logoIcon": "model",
-        "logoSrc": null,
-        "showTitle": true,
-        "showCategory": false,
-        "showDescription": false
-      },
-      "desc": "Explore the mechanical, electrical and plumbing systems behind the project. Add approved diagrams, coordination views and system information, or connect a model viewer through this card’s Action settings.",
-      "specs": [
-        [
-          "Mechanical / ventilation",
-          "To be supplied"
-        ],
-        [
-          "Electrical systems",
-          "To be supplied"
-        ],
-        [
-          "Plumbing & drainage",
-          "To be supplied"
-        ],
-        [
-          "Fire & life safety",
-          "To be supplied"
-        ]
-      ],
-      "previousSize": [
-        2,
-        2
-      ],
-      "canvasPosition": {
-        "col": 6,
-        "row": 8
-      }
-    },
-    {
-      "id": "sadhna-design-intent",
-      "title": "Design intent",
-      "cat": "Design intent",
-      "sub": "The idea behind the architecture",
-      "size": [
-        4,
-        2
-      ],
-      "clientKind": "design-intent",
-      "icon": "blueprint",
-      "accent": "gold",
-      "fx": "fade",
-      "interval": 6500,
-      "slides": [
-        {
-          "src": "/public/Client/3.webp",
-          "pos": "50% 50%"
-        },
-        {
-          "src": "/public/Client/14.webp",
-          "pos": "50% 50%"
-        }
-      ],
-      "action": {
-        "type": "detail"
-      },
-      "desc": "A place for the architectural concept, site response, design decisions and material story. The current images are studio preview artwork; add the approved Shree Sadhna design narrative here.",
-      "specs": [
-        [
-          "Architectural concept",
-          "To be added"
-        ],
-        [
-          "Site response",
-          "To be added"
-        ],
-        [
-          "Materials & character",
-          "To be added"
-        ]
-      ],
-      "previousSize": [
-        2,
-        2
-      ],
-      "canvasPosition": {
-        "col": 0,
-        "row": 9
-      }
-    },
-    {
       "id": "sadhna-balcony-simulator",
       "title": "Balcony simulator",
       "cat": "Balcony simulator",
       "sub": "Balcony simulator · Not connected",
       "size": [
-        4,
-        2
+        1,
+        1
       ],
       "clientKind": "balcony-simulator",
       "icon": "landscape",
@@ -2696,8 +2678,8 @@ window.VASTUCHITRA = {
       "interval": 6500,
       "slides": [
         {
-          "src": "/public/Client/17.webp",
-          "pos": "50% 50%"
+          "src": "/api/admin?action=media&path=public%2FClient%2Fuploads%2F1795780534895-4e12bf-057.webp",
+          "pos": "50% 46.1%"
         }
       ],
       "action": {
@@ -2705,7 +2687,12 @@ window.VASTUCHITRA = {
       },
       "tile": {
         "style": "image",
-        "frame": false
+        "gradient": "ember",
+        "frame": false,
+        "showTitle": true,
+        "showCategory": true,
+        "showDescription": true,
+        "logoSrc": ""
       },
       "desc": "A dedicated entry to the balcony simulator: explore the view from different floors, orientations and times of day once the experience is connected. Add the simulator URL or application in this card’s Action settings.",
       "specs": [
@@ -2727,44 +2714,8 @@ window.VASTUCHITRA = {
         2
       ],
       "canvasPosition": {
-        "col": 4,
-        "row": 9
-      }
-    },
-    {
-      "id": "sadhna-ipds",
-      "title": "IPDS",
-      "cat": "Studio logo",
-      "sub": "",
-      "size": [
-        1,
-        1
-      ],
-      "clientKind": "brand",
-      "icon": "frames",
-      "accent": "gold",
-      "fx": "fade",
-      "interval": 6500,
-      "slides": [],
-      "action": {
-        "type": "none"
-      },
-      "tile": {
-        "style": "logo",
-        "color": "#ffffff",
-        "logoSrc": "/public/Logo/ipds-white.webp",
-        "showTitle": false,
-        "showCategory": false,
-        "showDescription": false,
-        "frame": false
-      },
-      "previousSize": [
-        1,
-        1
-      ],
-      "canvasPosition": {
-        "col": 5,
-        "row": 8
+        "col": 7,
+        "row": 6
       }
     }
   ]
