@@ -2083,7 +2083,8 @@
         }
       ],
       "action": {
-        "type": "none"
+        "type": "url",
+        "url": "https://ipdss.vercel.app/"
       },
       "tile": {
         "style": "logo",

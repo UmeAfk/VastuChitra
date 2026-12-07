@@ -1888,7 +1888,8 @@ window.VASTUCHITRA = {
         }
       ],
       "action": {
-        "type": "exe"
+        "type": "url",
+        "url": "https://ipdss.vercel.app/"
       },
       "tile": {
         "style": "logo",
