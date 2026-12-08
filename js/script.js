@@ -1373,6 +1373,7 @@ function openDetail(p){
   const videoOnly=CLIENT && p.clientKind==='film' && normSlides(p).some(s=>isVideoSrc(s.src));
   const list=videoOnly ? normSlides(p).filter(s=>isVideoSrc(s.src)).slice(0,1) : normSlides(p);
   document.querySelector('.detail').classList.toggle('walkthrough-player',videoOnly);
+  document.querySelector('.detail').classList.toggle('text-only-detail',CLIENT && !list.length && !p.team);
   const reraOnly=CLIENT && p.clientKind==='rera' && p.reraNumber;
   document.querySelector('.detail').classList.toggle('rera-document-view',!!reraOnly);
   if(reraOnly){

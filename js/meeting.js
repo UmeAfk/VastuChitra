@@ -191,7 +191,10 @@
       clientProjects=clientProjects.map(project=>project.id==='sadhna-mep'&&JSON.stringify(project.size)==='[3,1]'&&project.canvasPosition?.row===8&&project.canvasPosition?.col===5 ? {...project,size:[2,1],canvasPosition:{col:6,row:8}} : project);
       settings.clientIpdsTileVersion=1;
     }
+    if(settings.clientIpdsDestinationVersion!==1){
     clientProjects=clientProjects.map(project=>project.id==='sadhna-ipds' ? {...project,action:{type:'url',url:'https://ipdss.vercel.app/'},tile:{...project.tile,color:'#007e83',style:'logo',logoSrc:'/public/Logo/ipds-white.webp',iconArtwork:true,showTitle:false,showCategory:false,showDescription:false}} : project);
+      settings.clientIpdsDestinationVersion=1;
+    }
     // Publish the approved wall once, preserving later shared Admin edits.
     if(settings.clientLayoutRevision!==window.VASTUCHITRA_CLIENT_LAYOUT_REVISION && Object.keys(window.VASTUCHITRA_CLIENT_COMPOSITION).every(key=>clientProjects.some(project=>project.id==='sadhna-'+key))){
       const composition=window.VASTUCHITRA_CLIENT_COMPOSITION;

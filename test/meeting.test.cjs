@@ -188,3 +188,15 @@ test('Client destinations and partner credits survive normalization',()=>{
  assert.equal(config.personalProjects.find(p=>p.id==='sadhna-partners').specs.length,5);
 });
 
+
+
+test('IPDS migration runs once and preserves subsequent Admin edits',()=>{
+ const config=load('',undefined,'showcase.example.com','https:').config;
+ const ipds=config.personalProjects.find(project=>project.id==='sadhna-ipds');
+ ipds.action={type:'url',url:'https://example.com/custom-ipds'};
+ ipds.tile.color='#123456';
+ const reloaded=load('',undefined,'showcase.example.com','https:',config).config;
+ const result=reloaded.personalProjects.find(project=>project.id==='sadhna-ipds');
+ assert.equal(result.action.url,'https://example.com/custom-ipds');
+ assert.equal(result.tile.color,'#123456');
+});
